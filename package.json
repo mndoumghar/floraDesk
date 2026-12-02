@@ -1,0 +1,33 @@
+{
+  "name": "floradesk",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:watch": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mndoumghar/floraDesk.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/mndoumghar/floraDesk/issues"
+  },
+  "homepage": "https://github.com/mndoumghar/floraDesk#readme",
+  "devDependencies": {
+    "jsdom": "^31.0.1",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "vanilla-dom-kit": "^0.1.0"
+  }
+}
