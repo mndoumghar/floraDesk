@@ -26,7 +26,7 @@ export async function getPlants() {
     } catch (error) {
         throw new Error(
             "invalid json receeved from plants repository",
-            { cause, error }
+            { cause: error }
         );
     }
 
