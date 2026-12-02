@@ -3,6 +3,8 @@ import { h } from "vanilla-dom-kit";
 
 import { getPlants } from "./features/inventory/plants.repository.js";
 import { renderPlants } from "./features/inventory/inventory.render.js";
+import { getStats } from "./features/inventory/inventory.selectors.js";
+import { renderStats } from "./features/dashboard/dashboard.render.js";
 
 const announcer = h("p", {
   id: "app-announcer",
@@ -10,6 +12,12 @@ const announcer = h("p", {
   "aria-live": "polite",
   "aria-atomic": "true",
 });
+
+const kpiElements = {
+  referenceCount: document.querySelector("#kpi-reference-count"),
+  totalQuantity: document.querySelector("#kpi-total-quantity"),
+  totalValue: document.querySelector("#kpi-total-value"),
+};
 
 document.body.append(announcer);
 
@@ -22,7 +30,9 @@ async function init() {
     }
 
     const plants = await getPlants();
+    const stats = getStats(plants);
 
+    renderStats(kpiElements, stats);
     renderPlants(inventoryContainer, plants);
 
     console.info("FloraDesk initialized successfully.");
