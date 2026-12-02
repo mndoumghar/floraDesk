@@ -1,0 +1,188 @@
+
+import { h, setChildren } from "vanilla-dom-kit";
+
+const CATEGORIES = {
+  aromatique: {
+    label: "Aromatique",
+    className: "cat-aromatique",
+  },
+  succulente: {
+    label: "Succulente",
+    className: "cat-succulente",
+  },
+  interieur: {
+    label: "Intérieur",
+    className: "cat-interieur",
+  },
+  "arbre-fruitier": {
+    label: "Arbre fruitier",
+    className: "cat-arbre",
+  },
+};
+
+const EXPOSITIONS = {
+  soleil: "Soleil",
+  "soleil-indirect": "Soleil indirect",
+  "mi-ombre": "Mi-ombre",
+  "lumiere-indirecte": "Lumière indirecte",
+  ombre: "Ombre",
+};
+
+function createPlantIcon() {
+  const namespace = "http://www.w3.org/2000/svg";
+
+  const svg = document.createElementNS(namespace, "svg");
+
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.5");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+
+  const paths = [
+    "M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z",
+    "M12 21V9",
+  ];
+
+  paths.forEach((d) => {
+    const path = document.createElementNS(namespace, "path");
+    path.setAttribute("d", d);
+    svg.append(path);
+  });
+
+  return svg;
+}
+
+function createPlantMeta(label, value) {
+  return h("div", {}, [
+    h("dt", { text: label }),
+    h("dd", { text: value }),
+  ]);
+}
+
+function createPlantVisual(plant, category) {
+  const visual = h("div", {
+    className: `plant-visual ${category.className}`,
+  }, createPlantIcon());
+
+  if (!plant.image) {
+    visual.setAttribute("aria-hidden", "true");
+    return visual;
+  }
+
+  let imageUrl;
+
+  try {
+    imageUrl = new URL(plant.image);
+
+    if (!["http:", "https:"].includes(imageUrl.protocol)) {
+      return visual;
+    }
+  } catch {
+    return visual;
+  }
+
+  const image = h("img", {
+    className: "plant-image",
+    src: imageUrl.href,
+    alt: plant.nom,
+    loading: "lazy",
+  });
+
+  image.addEventListener("error", () => {
+    image.remove();
+  }, { once: true });
+
+  visual.replaceChildren(image);
+
+  return visual;
+}
+
+function createPlantCard(plant) {
+  const category = CATEGORIES[plant.categorie] ?? {
+    label: plant.categorie,
+    className: "",
+  };
+
+  const exposure =
+    EXPOSITIONS[plant.exposition] ?? plant.exposition;
+
+  const meta = [
+    ["Exposition", exposure],
+    ["Quantité", `${plant.quantite} unités`],
+    ["Prix unitaire", `${plant.prix} DH`],
+  ].map(([label, value]) => createPlantMeta(label, value));
+
+  const bodyChildren = [
+    h("span", {
+      className: "plant-category-pill",
+      text: category.label,
+    }),
+    h("h3", {
+      className: "plant-name",
+      text: plant.nom,
+    }),
+
+    h("p", {
+      className: "plant-scientific",
+      text: plant.nomScientifique,
+    }),
+  ];
+
+  if (plant.quantite <= 5) {
+    bodyChildren.push(
+      h("span", {
+        className: "tag tag--critical plant-critical-badge",
+        text: "Stock critique",
+      })
+    );
+  }
+
+  bodyChildren.push(
+    h("dl", {
+      className: "plant-meta",
+    }, meta)
+  );
+
+  const body = h("div", {
+    className: "plant-body",
+  }, bodyChildren);
+
+  const actions = h("div", {
+    className: "plant-actions",
+  }, [
+    h("button", {
+      type: "button",
+      className: "btn btn--sm btn--soft-primary",
+      dataset: { action: "edit" },
+      "aria-label": `Modifier ${plant.nom}`,
+    }, "Modifier"),
+
+    h("button", {
+      type: "button",
+      className: "btn btn--sm btn--soft-danger",
+      dataset: { action: "delete" },
+      "aria-label": `Supprimer ${plant.nom}`,
+    }, "Supprimer"),
+  ]);
+
+  return h("article", {
+    className: "plant-card",
+    role: "listitem",
+    dataset: {
+      plantId: plant.id,
+    },
+  }, [
+    createPlantVisual(plant, category),
+    body,
+    actions,
+  ]);
+}
+
+export function renderPlants(container, plants) {
+  const cards = plants.map(createPlantCard);
+
+  setChildren(container, cards);
+}
