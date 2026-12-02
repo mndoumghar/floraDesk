@@ -252,22 +252,8 @@
             </div>
             <p class="card-desc">Plantes dont la quantité en stock est inférieure ou égale à 5 unités.</p>
 
-           <ul class="critical-list" id="critical-list">
-              <li class=" critical-row">
-              <span class="critical-row-name">Aloe vera</span>
-              <span class="critical-row-qty">4 unités</span>
-              <span class="tag tag--critical">Stock critique</span>
-              </li>
-              <li class="critical-row">
-                <span class="critical-row-name">Figuier</span>
-                <span class="critical-row-qty">3 unités</span>
-                <span class="tag tag--critical">Stock critique</span>
-              </li>
-              <li class="critical-row">
-                <span class="critical-row-name">Basilic</span>
-                <span class="critical-row-qty">5 unités</span>
-                <span class="tag tag--critical">Stock critique</span>
-              </li>
+            <ul class="critical-list" id="critical-list">
+
             </ul>
           </section>
 
@@ -346,7 +332,7 @@
             </div>
           </div>
 
-          <form class="form-grid" novalidate>
+          <form id="plant-entry-form" class="form-grid" novalidate>
 
             <div class="field">
               <label class="field-label" for="field-nom">Nom <span class="req">*</span></label>
@@ -412,8 +398,8 @@
               <input class="input" type="url" id="field-image" name="image_url"
                 placeholder="https://exemple.com/image.jpg">
               <span class="field-help">Laissez vide pour utiliser une illustration botanique par défaut.</span>
+              <span class="field-error" id="err-image" aria-live="polite" hidden>Veuillez saisir une URL d'image valide.</span>
             </div>
-
             <div class="form-actions span-2">
               <button type="button" class="btn btn--secondary">Annuler</button>
               <span class="spacer"></span>
