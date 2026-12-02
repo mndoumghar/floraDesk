@@ -177,7 +177,6 @@ plantForm?.addEventListener("submit", (event) => {
     };
 
     plants.push(newPlant);
-
     successMessage = `${newPlant.nom} has been added to the inventory.`;
   }
 
@@ -189,35 +188,57 @@ plantForm?.addEventListener("submit", (event) => {
 });
 
 inventoryContainer?.addEventListener("click", (event) => {
-  const editButton = event.target.closest('[data-action="edit"]');
-  const deleteButton = event.target.closest('[data-action="delete"]');
-  console.log(deleteButton);
-  if (!editButton) return;
-  if (!deleteButton) return;
+  const actionButton = event.target.closest(
+    '[data-action="edit"], [data-action="delete"]'
+  );
 
-  const plantCard = editButton.closest(".plant-card");
+  if (!actionButton) return;
 
-  const plantCard2 = deleteButton.closest(".plantcard");
-  console.log("hello world ...");
+  const plantCard = actionButton.closest(".plant-card");
+
   if (!plantCard) return;
-
   const plantId = plantCard.dataset.plantId;
-  const plant = plants.find((item) => item.id === plantId);
 
-  if (!plant) return;
+  const plantIndex = plants.findIndex(
+    (plant) => plant.id === plantId
+  );
 
-  editingPlantId = plant.id;
+  if (plantIndex === -1) return;
 
-  clearFormErrors();
-  populatePlantForm(plant);
+  const plant = plants[plantIndex];
 
-  if (submitButton) {
-    submitButton.textContent = "Update Plant";
+  if (actionButton.dataset.action === "delete") {
+    const confirmed = confirm(
+      `are you sure you want to delete "${plant.nom}"?`
+    );
+
+    if (!confirmed) return;
+
+    plants.splice(plantIndex, 1);
+
+    if (editingPlantId === plantId) {
+      resetPlantForm();
+    }
+
+    renderApp();
+
+    announcer.textContent =
+      `${plant.nom} has been deleted from the inventory.`;
+
+    return;
   }
 
-  fieldElements.nom.focus();
-});
+  if (actionButton.dataset.action === "edit") {
+    editingPlantId = plant.id;
+    clearFormErrors();
+    populatePlantForm(plant);
+    if (submitButton) {
+      submitButton.textContent = "Update Plant";
+    }
 
+    fieldElements.nom.focus();
+  }
+});
 addPlantLinks.forEach((link) => {
   link.addEventListener("click", resetPlantForm);
 });
