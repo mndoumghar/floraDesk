@@ -1,4 +1,4 @@
-const PLANTS_URL = "/data/plants.json";
+const PLANTS_URL = `${import.meta.env.BASE_URL}data/plants.json`;
 
 export async function getPlants() {
     let response;
