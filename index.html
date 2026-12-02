@@ -1,573 +1,423 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FloraDesk — Tableau de bord</title>
-<meta name="description" content="FloraDesk, tableau de bord de gestion d'inventaire pour pépinière.">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FloraDesk — Tableau de bord</title>
+  <meta name="description" content="FloraDesk, tableau de bord de gestion d'inventaire pour pépinière.">
+  <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
+  <script type="module" src="./src/main.js"></script>
 
-<div class="shell">
+  <div class="shell">
 
-  <!-- ============ SIDEBAR ============ -->
-  <aside class="sidebar" aria-label="Navigation principale">
-    <div class="brand">
-      <span class="brand-logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/>
-          <path d="M12 21V9"/>
-          <path d="M12 13c0-3 2-4 5-5"/>
-          <path d="M12 9c0-3-2-4-5-5"/>
-        </svg>
-      </span>
-      <span class="brand-text">
-        <span class="brand-name">FloraDesk</span>
-        <span class="brand-tag">NURSERY MANAGEMENT</span>
-      </span>
-    </div>
-
-    <nav class="nav-section" aria-label="Sections du tableau de bord">
-      <ul class="nav-list">
-        <li>
-          <a class="nav-link is-active" href="#tableau-de-bord">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-            <span>Tableau de bord</span>
-          </a>
-        </li>
-        <li>
-          <a class="nav-link" href="#inventaire">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H4a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path d="M5 11v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M10 15h4"/></svg>
-            <span>Inventaire</span>
-          </a>
-        </li>
-        <li>
-          <a class="nav-link" href="#meteo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4-1.5A5 5 0 0 0 6.5 19h11z"/></svg>
-            <span>Météo</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
-
-    <div class="sidebar-footer">
-      <div class="workspace">
-        <span class="workspace-avatar" aria-hidden="true">MK</span>
-        <span class="workspace-text">
-          <span class="workspace-name">mohmaed</span>
-          <span class="workspace-role">Gérant de pépinière</span>
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" aria-label="Navigation principale">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z" />
+            <path d="M12 21V9" />
+            <path d="M12 13c0-3 2-4 5-5" />
+            <path d="M12 9c0-3-2-4-5-5" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">FloraDesk</span>
+          <span class="brand-tag">NURSERY MANAGEMENT</span>
         </span>
       </div>
-    </div>
-  </aside>
 
-  <!-- ============ MAIN ============ -->
-  <div class="main">
+      <nav class="nav-section" aria-label="Sections du tableau de bord">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link is-active" href="#tableau-de-bord">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="9" rx="1.5" />
+                <rect x="14" y="3" width="7" height="5" rx="1.5" />
+                <rect x="14" y="12" width="7" height="9" rx="1.5" />
+                <rect x="3" y="16" width="7" height="5" rx="1.5" />
+              </svg>
+              <span>Tableau de bord</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#inventaire">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 7H4a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z" />
+                <path d="M5 11v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+                <path d="M10 15h4" />
+              </svg>
+              <span>Inventaire</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#meteo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4-1.5A5 5 0 0 0 6.5 19h11z" />
+              </svg>
+              <span>Météo</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
 
-    <!-- ============ TOPBAR / HEADER ============ -->
-    <header class="topbar">
-      <div class="topbar-title">
-        <h1>Tableau de bord</h1>
-        <p class="topbar-subtitle">Gestion de votre pépinière</p>
+      <div class="sidebar-footer">
+        <div class="workspace">
+          <span class="workspace-avatar" aria-hidden="true">MK</span>
+          <span class="workspace-text">
+            <span class="workspace-name">mohmaed</span>
+            <span class="workspace-role">Gérant de pépinière</span>
+          </span>
+        </div>
       </div>
-      <div class="topbar-actions">
-        <button type="button" class="icon-btn" aria-label="Notifications (3 nouvelles)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6.5H4c.5-1 2-2.5 2-6.5z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
-          <span class="icon-btn-dot" aria-hidden="true">3</span>
-        </button>
-        <a class="btn btn--primary" href="#plant-form">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          Ajouter une plante
-        </a>
-        <span class="avatar" aria-hidden="true">MK</span>
-      </div>
-    </header>
+    </aside>
 
-    <main class="content" id="tableau-de-bord">
+    <!-- ============ MAIN ============ -->
+    <div class="main">
 
-      <!-- ============ KPI CARDS ============ -->
-      <section class="kpi-grid" aria-label="Indicateurs clés de l'inventaire">
-
-        <article class="kpi-card c-primary">
-          <div class="kpi-top">
-            <div class="kpi-icon primary" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            </div>
-            <div class="kpi-label">Nombre de références</div>
-          </div>
-          <div class="kpi-value">8</div>
-          <p class="kpi-sub">Variétés de plantes distinctes en catalogue</p>
-        </article>
-
-        <article class="kpi-card c-accent">
-          <div class="kpi-top">
-            <div class="kpi-icon accent" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8V7l-3-4H6L3 7v1"/><path d="M3 8h18l-1.5 11.5a2 2 0 0 1-2 1.5H6.5a2 2 0 0 1-2-1.5L3 8z"/><path d="M9 12a3 3 0 0 0 6 0"/></svg>
-            </div>
-            <div class="kpi-label">Quantité totale en stock</div>
-          </div>
-          <div class="kpi-value">63</div>
-          <p class="kpi-sub">Unités de plantes toutes catégories confondues</p>
-        </article>
-
-        <article class="kpi-card c-forest">
-          <div class="kpi-top">
-            <div class="kpi-icon forest" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"/></svg>
-            </div>
-            <div class="kpi-label">Valeur totale du stock</div>
-          </div>
-          <div class="kpi-value">2 605 <span class="kpi-unit">DH</span></div>
-          <p class="kpi-sub">Quantité × prix unitaire, pour les 8 références</p>
-        </article>
-
-      </section>
-
-      <div class="dash-grid">
-
-        <!-- ============ WEATHER WIDGET ============ -->
-        <section class="card weather-card" id="meteo" aria-labelledby="meteo-heading">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <span class="eyebrow">Conditions actuelles</span>
-              <h2 class="card-title" id="meteo-heading">Météo</h2>
-            </div>
-          </div>
-
-          <div class="field weather-city-field">
-            <label class="field-label" for="weather-city">Ville</label>
-            <select class="select" id="weather-city" name="weather-city">
-              <option value="agadir" selected>Agadir</option>
-              <option value="rabat">Rabat</option>
-              <option value="safi">Safi</option>
-              <option value="nador">Nador</option>
-              <option value="berkane">Berkane</option>
-            </select>
-          </div>
-
-          <!-- Future loading / error states: present in markup, hidden by default, not yet wired to behavior -->
-          <p class="weather-state weather-loading" aria-live="polite" hidden>Chargement des données météo…</p>
-          <p class="weather-state weather-error" role="alert" hidden>Impossible de récupérer les données météo. Veuillez réessayer.</p>
-          <p class="weather-state weather-city-not-found" role="alert" hidden>Ville introuvable. Veuillez sélectionner une autre ville.</p>
-
-          <div class="wx-hero">
-            <div class="wx-temp-block">
-              <div class="wx-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
-              </div>
-              <div>
-                <div class="wx-temp">24<sup>°C</sup></div>
-                <div class="wx-condition" id="weather-condition">Ensoleillé, ciel dégagé</div>
-              </div>
-            </div>
-            <p class="wx-city-label">Ville sélectionnée : <strong>Agadir</strong></p>
-          </div>
-
-          <dl class="wx-stats" aria-label="Détails météo pour Agadir">
-            <div>
-              <dt class="wx-stat-label">Vent</dt>
-              <dd class="wx-stat-value">18<span class="unit">km/h</span></dd>
-            </div>
-            <div>
-              <dt class="wx-stat-label">Précipitations</dt>
-              <dd class="wx-stat-value">0,0<span class="unit">mm</span></dd>
-            </div>
-            <div>
-              <dt class="wx-stat-label">Condition</dt>
-              <dd class="wx-stat-value wx-stat-value--text">Ensoleillé</dd>
-            </div>
-          </dl>
-
-          <div class="wx-recommendation" role="note" aria-label="Recommandation d'arrosage">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
-            <p><strong>Recommandation d'arrosage :</strong> Pas de précipitations actuellement. Vérifier l'humidité du sol avant l'arrosage.</p>
-          </div>
-
-          <p class="demo-note">Données de démonstration statiques — ne reflètent pas la météo réelle.</p>
-        </section>
-
-        <!-- ============ CRITICAL STOCK ============ -->
-        <section class="card critical-card" id="stock-critique" aria-labelledby="critical-heading">
-          <div class="card-head">
-            <div class="card-title-wrap">
-              <span class="eyebrow">Alerte inventaire</span>
-              <h2 class="card-title" id="critical-heading">Stock critique</h2>
-            </div>
-            <span class="badge critical-count">3 plantes</span>
-          </div>
-          <p class="card-desc">Plantes dont la quantité en stock est inférieure ou égale à 5 unités.</p>
-
-          <ul class="critical-list">
-            <li class="critical-row">
-              <span class="critical-row-name">Aloe vera</span>
-              <span class="critical-row-qty">4 unités</span>
-              <span class="tag tag--critical">Stock critique</span>
-            </li>
-            <li class="critical-row">
-              <span class="critical-row-name">Figuier</span>
-              <span class="critical-row-qty">3 unités</span>
-              <span class="tag tag--critical">Stock critique</span>
-            </li>
-            <li class="critical-row">
-              <span class="critical-row-name">Basilic</span>
-              <span class="critical-row-qty">5 unités</span>
-              <span class="tag tag--critical">Stock critique</span>
-            </li>
-          </ul>
-        </section>
-
-      </div>
-
-      <!-- ============ INVENTORY ============ -->
-      <section class="card inventory-card" id="inventaire" aria-labelledby="inventaire-heading">
-        <div class="card-head inventory-head">
-          <div class="card-title-wrap">
-            <span class="eyebrow">Catalogue</span>
-            <h2 class="card-title" id="inventaire-heading">Inventaire des plantes</h2>
-            <p class="card-desc">Consultez, recherchez et gérez l'ensemble des plantes disponibles en pépinière.</p>
-          </div>
+      <!-- ============ TOPBAR / HEADER ============ -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Tableau de bord</h1>
+          <p class="topbar-subtitle">Gestion de votre pépinière</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" aria-label="Notifications (3 nouvelles)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6.5H4c.5-1 2-2.5 2-6.5z" />
+              <path d="M10 19a2 2 0 0 0 4 0" />
+            </svg>
+            <span class="icon-btn-dot" aria-hidden="true">3</span>
+          </button>
           <a class="btn btn--primary" href="#plant-form">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
             Ajouter une plante
           </a>
+          <span class="avatar" aria-hidden="true">MK</span>
         </div>
+      </header>
 
-        <div class="inventory-toolbar">
-          <div class="field search-field">
-            <label class="field-label" for="plant-search">Rechercher</label>
-            <div class="input-icon">
-              <span class="ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+      <main class="content" id="tableau-de-bord">
+
+        <!-- ============ KPI CARDS ============ -->
+        <section class="kpi-grid" aria-label="Indicateurs clés de l'inventaire">
+
+          <article class="kpi-card c-primary">
+            <div class="kpi-top">
+              <div class="kpi-icon primary" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </div>
+              <div class="kpi-label">Nombre de références</div>
+            </div>
+            <div class="kpi-value" id="kpi-reference-count">8</div>
+            <p class="kpi-sub">Variétés de plantes distinctes en catalogue</p>
+          </article>
+
+          <article class="kpi-card c-accent">
+            <div class="kpi-top">
+              <div class="kpi-icon accent" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M21 8V7l-3-4H6L3 7v1" />
+                  <path d="M3 8h18l-1.5 11.5a2 2 0 0 1-2 1.5H6.5a2 2 0 0 1-2-1.5L3 8z" />
+                  <path d="M9 12a3 3 0 0 0 6 0" />
+                </svg>
+              </div>
+              <div class="kpi-label">Quantité totale en stock</div>
+            </div>
+            <div class="kpi-value" id="kpi-total-quantity">63</div>
+            <p class="kpi-sub">Unités de plantes toutes catégories confondues</p>
+          </article>
+
+          <article class="kpi-card c-forest">
+            <div class="kpi-top">
+              <div class="kpi-icon forest" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 1v22" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              </div>
+              <div class="kpi-label">Valeur totale du stock</div>
+            </div>
+            <div class="kpi-value">
+              <span id="kpi-total-value">2 605</span>
+              <span class="kpi-unit">DH</span>
+            </div>
+            <p class="kpi-sub">Quantité × prix unitaire, pour les 8 références</p>
+          </article>
+
+        </section>
+
+        <div class="dash-grid">
+
+          <!-- ============ WEATHER WIDGET ============ -->
+          <section class="card weather-card" id="meteo" aria-labelledby="meteo-heading">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="eyebrow">Conditions actuelles</span>
+                <h2 class="card-title" id="meteo-heading">Météo</h2>
+              </div>
+            </div>
+
+            <div class="field weather-city-field">
+              <label class="field-label" for="weather-city">Ville</label>
+              <select class="select" id="weather-city" name="weather-city">
+                <option value="agadir" selected>Agadir</option>
+                <option value="rabat">Rabat</option>
+                <option value="safi">Safi</option>
+                <option value="nador">Nador</option>
+                <option value="berkane">Berkane</option>
+              </select>
+            </div>
+
+            <!-- Future loading / error states: present in markup, hidden by default, not yet wired to behavior -->
+            <p class="weather-state weather-loading" aria-live="polite" hidden>Chargement des données météo…</p>
+            <p class="weather-state weather-error" role="alert" hidden>Impossible de récupérer les données météo.
+              Veuillez réessayer.</p>
+            <p class="weather-state weather-city-not-found" role="alert" hidden>Ville introuvable. Veuillez sélectionner
+              une autre ville.</p>
+
+            <div class="wx-hero">
+              <div class="wx-temp-block">
+                <div class="wx-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4.5" />
+                    <path
+                      d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="wx-temp">24<sup>°C</sup></div>
+                  <div class="wx-condition" id="weather-condition">Ensoleillé, ciel dégagé</div>
+                </div>
+              </div>
+              <p class="wx-city-label">Ville sélectionnée : <strong>Agadir</strong></p>
+            </div>
+
+            <dl class="wx-stats" aria-label="Détails météo pour Agadir">
+              <div>
+                <dt class="wx-stat-label">Vent</dt>
+                <dd class="wx-stat-value">18<span class="unit">km/h</span></dd>
+              </div>
+              <div>
+                <dt class="wx-stat-label">Précipitations</dt>
+                <dd class="wx-stat-value">0,0<span class="unit">mm</span></dd>
+              </div>
+              <div>
+                <dt class="wx-stat-label">Condition</dt>
+                <dd class="wx-stat-value wx-stat-value--text">Ensoleillé</dd>
+              </div>
+            </dl>
+
+            <div class="wx-recommendation" role="note" aria-label="Recommandation d'arrosage">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />
+              </svg>
+              <p><strong>Recommandation d'arrosage :</strong> Pas de précipitations actuellement. Vérifier l'humidité du
+                sol avant l'arrosage.</p>
+            </div>
+
+            <p class="demo-note">Données de démonstration statiques — ne reflètent pas la météo réelle.</p>
+          </section>
+
+          <!-- ============ CRITICAL STOCK ============ -->
+          <section class="card critical-card" id="stock-critique" aria-labelledby="critical-heading">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="eyebrow">Alerte inventaire</span>
+                <h2 class="card-title" id="critical-heading">Stock critique</h2>
+              </div>
+              <span class="badge critical-count" id="critical-count">
+                3 plantes
               </span>
-              <input class="input" type="search" id="plant-search" name="plant-search" placeholder="Rechercher par nom ou nom scientifique...">
             </div>
-          </div>
+            <p class="card-desc">Plantes dont la quantité en stock est inférieure ou égale à 5 unités.</p>
 
-          <div class="field">
-            <label class="field-label" for="plant-category">Catégorie</label>
-            <select class="select" id="plant-category" name="plant-category">
-              <option value="toutes" selected>Toutes les catégories</option>
-              <option value="interieur">Intérieur</option>
-              <option value="aromatique">Aromatique</option>
-              <option value="arbre-fruitier">Arbre fruitier</option>
-              <option value="succulente">Succulente</option>
-            </select>
-          </div>
+            <ul class="critical-list" id="critical-list">
 
-          <div class="field">
-            <label class="field-label" for="plant-sort">Trier par</label>
-            <select class="select" id="plant-sort" name="plant-sort">
-              <option value="nom-asc" selected>Nom A-Z</option>
-              <option value="nom-desc">Nom Z-A</option>
-              <option value="prix-asc">Prix croissant</option>
-              <option value="prix-desc">Prix décroissant</option>
-              <option value="quantite">Quantité</option>
-            </select>
-          </div>
+            </ul>
+          </section>
+
         </div>
 
-        <!-- ============ PLANT GRID ============ -->
-        <div class="plant-grid" role="list">
-
-          <article class="plant-card" role="listitem">
-            <div class="plant-visual cat-aromatique" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><path d="M12 21V9"/></svg>
+        <!-- ============ INVENTORY ============ -->
+        <section class="card inventory-card" id="inventaire" aria-labelledby="inventaire-heading">
+          <div class="card-head inventory-head">
+            <div class="card-title-wrap">
+              <span class="eyebrow">Catalogue</span>
+              <h2 class="card-title" id="inventaire-heading">Inventaire des plantes</h2>
+              <p class="card-desc">Consultez, recherchez et gérez l'ensemble des plantes disponibles en pépinière.</p>
             </div>
-            <div class="plant-body">
-              <span class="plant-category-pill">Aromatique</span>
-              <h3 class="plant-name">Menthe verte</h3>
-              <p class="plant-scientific">Mentha spicata</p>
-              <dl class="plant-meta">
-                <div><dt>Exposition</dt><dd>Mi-ombre</dd></div>
-                <div><dt>Quantité</dt><dd>8 unités</dd></div>
-                <div><dt>Prix unitaire</dt><dd>15 DH</dd></div>
-              </dl>
-            </div>
-            <div class="plant-actions">
-              <button type="button" class="btn btn--sm btn--soft-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                Modifier<span class="sr-only"> Menthe verte</span>
-              </button>
-              <button type="button" class="btn btn--sm btn--soft-danger">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
-                Supprimer<span class="sr-only"> Menthe verte</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="plant-card" role="listitem">
-            <div class="plant-visual cat-succulente" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><path d="M12 12c0-3 1.5-4.5 4-6"/><path d="M12 12c0-3-1.5-4.5-4-6"/></svg>
-            </div>
-            <div class="plant-body">
-              <span class="plant-category-pill">Succulente</span>
-              <h3 class="plant-name">Aloe vera</h3>
-              <p class="plant-scientific">Aloe barbadensis</p>
-              <span class="tag tag--critical plant-critical-badge">Stock critique</span>
-              <dl class="plant-meta">
-                <div><dt>Exposition</dt><dd>Soleil indirect</dd></div>
-                <div><dt>Quantité</dt><dd>4 unités</dd></div>
-                <div><dt>Prix unitaire</dt><dd>35 DH</dd></div>
-              </dl>
-            </div>
-            <div class="plant-actions">
-              <button type="button" class="btn btn--sm btn--soft-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                Modifier<span class="sr-only"> Aloe vera</span>
-              </button>
-              <button type="button" class="btn btn--sm btn--soft-danger">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
-                Supprimer<span class="sr-only"> Aloe vera</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="plant-card" role="listitem">
-            <div class="plant-visual cat-interieur" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11C8 11 5 8 5 4c4 0 7 3 7 7z"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/></svg>
-            </div>
-            <div class="plant-body">
-              <span class="plant-category-pill">Intérieur</span>
-              <h3 class="plant-name">Monstera deliciosa</h3>
-              <p class="plant-scientific">Monstera deliciosa</p>
-              <dl class="plant-meta">
-                <div><dt>Exposition</dt><dd>Lumière indirecte</dd></div>
-                <div><dt>Quantité</dt><dd>6 unités</dd></div>
-                <div><dt>Prix unitaire</dt><dd>120 DH</dd></div>
-              </dl>
-            </div>
-            <div class="plant-actions">
-              <button type="button" class="btn btn--sm btn--soft-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                Modifier<span class="sr-only"> Monstera deliciosa</span>
-              </button>
-              <button type="button" class="btn btn--sm btn--soft-danger">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
-                Supprimer<span class="sr-only"> Monstera deliciosa</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="plant-card" role="listitem">
-            <div class="plant-visual cat-aromatique" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><path d="M12 21V9"/></svg>
-            </div>
-            <div class="plant-body">
-              <span class="plant-category-pill">Aromatique</span>
-              <h3 class="plant-name">Lavande</h3>
-              <p class="plant-scientific">Lavandula angustifolia</p>
-              <dl class="plant-meta">
-                <div><dt>Exposition</dt><dd>Soleil</dd></div>
-                <div><dt>Quantité</dt><dd>12 unités</dd></div>
-                <div><dt>Prix unitaire</dt><dd>25 DH</dd></div>
-              </dl>
-            </div>
-            <div class="plant-actions">
-              <button type="button" class="btn btn--sm btn--soft-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                Modifier<span class="sr-only"> Lavande</span>
-              </button>
-              <button type="button" class="btn btn--sm btn--soft-danger">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
-                Supprimer<span class="sr-only"> Lavande</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="plant-card" role="listitem">
-            <div class="plant-visual cat-arbre" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7"/><path d="M12 15c-4.5 0-8-3-8-7 1 1 2.5 1.5 4 1.5C7 6 9 3 12 2c3 1 5 4 4 7.5 1.5 0 3-.5 4-1.5 0 4-3.5 7-8 7z"/></svg>
-            </div>
-            <div class="plant-body">
-              <span class="plant-category-pill">Arbre fruitier</span>
-              <h3 class="plant-name">Figuier</h3>
-              <p class="plant-scientific">Ficus carica</p>
-              <span class="tag tag--critical plant-critical-badge">Stock critique</span>
-              <dl class="plant-meta">
-                <div><dt>Exposition</dt><dd>Soleil</dd></div>
-                <div><dt>Quantité</dt><dd>3 unités</dd></div>
-                <div><dt>Prix unitaire</dt><dd>80 DH</dd></div>
-              </dl>
-            </div>
-            <div class="plant-actions">
-              <button type="button" class="btn btn--sm btn--soft-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                Modifier<span class="sr-only"> Figuier</span>
-              </button>
-              <button type="button" class="btn btn--sm btn--soft-danger">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
-                Supprimer<span class="sr-only"> Figuier</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="plant-card" role="listitem">
-            <div class="plant-visual cat-succulente" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 5v3M9 6.5l1.5 2.5M15 6.5 13.5 9"/></svg>
-            </div>
-            <div class="plant-body">
-              <span class="plant-category-pill">Succulente</span>
-              <h3 class="plant-name">Cactus boule</h3>
-              <p class="plant-scientific">Echinocactus grusonii</p>
-              <dl class="plant-meta">
-                <div><dt>Exposition</dt><dd>Soleil</dd></div>
-                <div><dt>Quantité</dt><dd>18 unités</dd></div>
-                <div><dt>Prix unitaire</dt><dd>20 DH</dd></div>
-              </dl>
-            </div>
-            <div class="plant-actions">
-              <button type="button" class="btn btn--sm btn--soft-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                Modifier<span class="sr-only"> Cactus boule</span>
-              </button>
-              <button type="button" class="btn btn--sm btn--soft-danger">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
-                Supprimer<span class="sr-only"> Cactus boule</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="plant-card" role="listitem">
-            <div class="plant-visual cat-aromatique" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><path d="M12 21V9"/></svg>
-            </div>
-            <div class="plant-body">
-              <span class="plant-category-pill">Aromatique</span>
-              <h3 class="plant-name">Basilic</h3>
-              <p class="plant-scientific">Ocimum basilicum</p>
-              <span class="tag tag--critical plant-critical-badge">Stock critique</span>
-              <dl class="plant-meta">
-                <div><dt>Exposition</dt><dd>Soleil</dd></div>
-                <div><dt>Quantité</dt><dd>5 unités</dd></div>
-                <div><dt>Prix unitaire</dt><dd>12 DH</dd></div>
-              </dl>
-            </div>
-            <div class="plant-actions">
-              <button type="button" class="btn btn--sm btn--soft-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                Modifier<span class="sr-only"> Basilic</span>
-              </button>
-              <button type="button" class="btn btn--sm btn--soft-danger">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
-                Supprimer<span class="sr-only"> Basilic</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="plant-card" role="listitem">
-            <div class="plant-visual cat-interieur" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 2.5 2 5 0 7-2-2-2-4.5 0-7z"/><path d="M12 10c3 1 5 3.5 5 7a5 5 0 0 1-10 0c0-3.5 2-6 5-7z"/></svg>
-            </div>
-            <div class="plant-body">
-              <span class="plant-category-pill">Intérieur</span>
-              <h3 class="plant-name">Orchidée</h3>
-              <p class="plant-scientific">Phalaenopsis</p>
-              <dl class="plant-meta">
-                <div><dt>Exposition</dt><dd>Lumière indirecte</dd></div>
-                <div><dt>Quantité</dt><dd>7 unités</dd></div>
-                <div><dt>Prix unitaire</dt><dd>95 DH</dd></div>
-              </dl>
-            </div>
-            <div class="plant-actions">
-              <button type="button" class="btn btn--sm btn--soft-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                Modifier<span class="sr-only"> Orchidée</span>
-              </button>
-              <button type="button" class="btn btn--sm btn--soft-danger">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
-                Supprimer<span class="sr-only"> Orchidée</span>
-              </button>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- ============ ADD / EDIT PLANT FORM ============ -->
-      <section class="card form-card" id="plant-form" aria-labelledby="plant-form-heading">
-        <div class="card-head">
-          <div class="card-title-wrap">
-            <span class="eyebrow">Catalogue</span>
-            <h2 class="card-title" id="plant-form-heading">Ajouter / modifier une plante</h2>
-            <p class="card-desc">Renseignez les informations de la plante. Ce formulaire sera relié à la logique applicative ultérieurement.</p>
-          </div>
-        </div>
-
-        <form class="form-grid" novalidate>
-
-          <div class="field">
-            <label class="field-label" for="field-nom">Nom <span class="req">*</span></label>
-            <input class="input" type="text" id="field-nom" name="nom" placeholder="Ex. Menthe verte" required>
-            <span class="field-error" id="err-nom" aria-live="polite" hidden>Veuillez saisir le nom de la plante.</span>
+            <a class="btn btn--primary" href="#plant-form">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Ajouter une plante
+            </a>
           </div>
 
-          <div class="field">
-            <label class="field-label" for="field-nom-scientifique">Nom scientifique <span class="req">*</span></label>
-            <input class="input" type="text" id="field-nom-scientifique" name="nom_scientifique" placeholder="Ex. Mentha spicata" required>
-            <span class="field-error" id="err-nom-scientifique" aria-live="polite" hidden>Veuillez saisir le nom scientifique.</span>
+          <div class="inventory-toolbar">
+            <div class="field search-field">
+              <label class="field-label" for="plant-search">Rechercher</label>
+              <div class="input-icon">
+                <span class="ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m21 21-4.35-4.35" />
+                  </svg>
+                </span>
+                <input class="input" type="search" id="plant-search" name="plant-search"
+                  placeholder="Rechercher par nom ou nom scientifique...">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="plant-category">Catégorie</label>
+              <select class="select" id="plant-category" name="plant-category">
+                <option value="toutes" selected>Toutes les catégories</option>
+                <option value="interieur">Intérieur</option>
+                <option value="aromatique">Aromatique</option>
+                <option value="arbre-fruitier">Arbre fruitier</option>
+                <option value="succulente">Succulente</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="plant-sort">Trier par</label>
+              <select class="select" id="plant-sort" name="plant-sort">
+                <option value="nom-asc" selected>Nom A-Z</option>
+                <option value="nom-desc">Nom Z-A</option>
+                <option value="prix-asc">Prix croissant</option>
+                <option value="prix-desc">Prix décroissant</option>
+                <option value="quantite">Quantité</option>
+              </select>
+            </div>
           </div>
 
-          <div class="field">
-            <label class="field-label" for="field-categorie">Catégorie <span class="req">*</span></label>
-            <select class="select" id="field-categorie" name="categorie" required>
-              <option value="" selected disabled>Sélectionner une catégorie</option>
-              <option value="interieur">Intérieur</option>
-              <option value="aromatique">Aromatique</option>
-              <option value="arbre-fruitier">Arbre fruitier</option>
-              <option value="succulente">Succulente</option>
-            </select>
-            <span class="field-error" id="err-categorie" aria-live="polite" hidden>Veuillez choisir une catégorie.</span>
+          <!-- ============ PLANT GRID ============ -->
+          <div class="plant-grid" role="list">
           </div>
 
-          <div class="field">
-            <label class="field-label" for="field-exposition">Exposition <span class="req">*</span></label>
-            <select class="select" id="field-exposition" name="exposition" required>
-              <option value="" selected disabled>Sélectionner une exposition</option>
-              <option value="soleil">Soleil</option>
-              <option value="soleil-indirect">Soleil indirect</option>
-              <option value="mi-ombre">Mi-ombre</option>
-              <option value="lumiere-indirecte">Lumière indirecte</option>
-              <option value="ombre">Ombre</option>
-            </select>
-            <span class="field-error" id="err-exposition" aria-live="polite" hidden>Veuillez choisir une exposition.</span>
+        </section>
+
+        <!-- ============ ADD / EDIT PLANT FORM ============ -->
+        <section class="card form-card" id="plant-form" aria-labelledby="plant-form-heading">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <span class="eyebrow">Catalogue</span>
+              <h2 class="card-title" id="plant-form-heading">Ajouter / modifier une plante</h2>
+              <p class="card-desc">Renseignez les informations de la plante. Ce formulaire sera relié à la logique
+                applicative ultérieurement.</p>
+            </div>
           </div>
 
-          <div class="field">
-            <label class="field-label" for="field-quantite">Quantité <span class="req">*</span></label>
-            <input class="input" type="number" id="field-quantite" name="quantite" min="0" step="1" placeholder="Ex. 10" required>
-            <span class="field-error" id="err-quantite" aria-live="polite" hidden>Veuillez saisir une quantité valide.</span>
-          </div>
+          <form id="plant-entry-form" class="form-grid" novalidate>
 
-          <div class="field">
-            <label class="field-label" for="field-prix">Prix unitaire (DH) <span class="req">*</span></label>
-            <input class="input" type="number" id="field-prix" name="prix_unitaire" min="0" step="0.01" placeholder="Ex. 25.00" required>
-            <span class="field-error" id="err-prix" aria-live="polite" hidden>Veuillez saisir un prix valide.</span>
-          </div>
+            <div class="field">
+              <label class="field-label" for="field-nom">Nom <span class="req">*</span></label>
+              <input class="input" type="text" id="field-nom" name="nom" placeholder="Ex. Menthe verte" required>
+              <span class="field-error" id="err-nom" aria-live="polite" hidden>Veuillez saisir le nom de la
+                plante.</span>
+            </div>
 
-          <div class="field span-2">
-            <label class="field-label" for="field-image">URL image <span class="field-optional">(optionnel)</span></label>
-            <input class="input" type="url" id="field-image" name="image_url" placeholder="https://exemple.com/image.jpg">
-            <span class="field-help">Laissez vide pour utiliser une illustration botanique par défaut.</span>
-          </div>
+            <div class="field">
+              <label class="field-label" for="field-nom-scientifique">Nom scientifique <span
+                  class="req">*</span></label>
+              <input class="input" type="text" id="field-nom-scientifique" name="nom_scientifique"
+                placeholder="Ex. Mentha spicata" required>
+              <span class="field-error" id="err-nom-scientifique" aria-live="polite" hidden>Veuillez saisir le nom
+                scientifique.</span>
+            </div>
 
-          <div class="form-actions span-2">
-            <button type="button" class="btn btn--secondary">Annuler</button>
-            <span class="spacer"></span>
-            <button type="submit" class="btn btn--primary">Enregistrer la plante</button>
-          </div>
+            <div class="field">
+              <label class="field-label" for="field-categorie">Catégorie <span class="req">*</span></label>
+              <select class="select" id="field-categorie" name="categorie" required>
+                <option value="" selected disabled>Sélectionner une catégorie</option>
+                <option value="interieur">Intérieur</option>
+                <option value="aromatique">Aromatique</option>
+                <option value="arbre-fruitier">Arbre fruitier</option>
+                <option value="succulente">Succulente</option>
+              </select>
+              <span class="field-error" id="err-categorie" aria-live="polite" hidden>Veuillez choisir une
+                catégorie.</span>
+            </div>
 
-        </form>
-      </section>
+            <div class="field">
+              <label class="field-label" for="field-exposition">Exposition <span class="req">*</span></label>
+              <select class="select" id="field-exposition" name="exposition" required>
+                <option value="" selected disabled>Sélectionner une exposition</option>
+                <option value="soleil">Soleil</option>
+                <option value="soleil-indirect">Soleil indirect</option>
+                <option value="mi-ombre">Mi-ombre</option>
+                <option value="lumiere-indirecte">Lumière indirecte</option>
+                <option value="ombre">Ombre</option>
+              </select>
+              <span class="field-error" id="err-exposition" aria-live="polite" hidden>Veuillez choisir une
+                exposition.</span>
+            </div>
 
-    </main>
+            <div class="field">
+              <label class="field-label" for="field-quantite">Quantité <span class="req">*</span></label>
+              <input class="input" type="number" id="field-quantite" name="quantite" min="0" step="1"
+                placeholder="Ex. 10" required>
+              <span class="field-error" id="err-quantite" aria-live="polite" hidden>Veuillez saisir une quantité
+                valide.</span>
+            </div>
 
-    <footer class="d-footer">
-      <p>&copy; 2026 FloraDesk</p>
-    </footer>
+            <div class="field">
+              <label class="field-label" for="field-prix">Prix unitaire (DH) <span class="req">*</span></label>
+              <input class="input" type="number" id="field-prix" name="prix_unitaire" min="0" step="0.01"
+                placeholder="Ex. 25.00" required>
+              <span class="field-error" id="err-prix" aria-live="polite" hidden>Veuillez saisir un prix valide.</span>
+            </div>
 
-  </div
-</div>
+            <div class="field span-2">
+              <label class="field-label" for="field-image">URL image <span
+                  class="field-optional">(optionnel)</span></label>
+              <input class="input" type="url" id="field-image" name="image_url"
+                placeholder="https://exemple.com/image.jpg">
+              <span class="field-help">Laissez vide pour utiliser une illustration botanique par défaut.</span>
+              <span class="field-error" id="err-image" aria-live="polite" hidden>Veuillez saisir une URL d'image valide.</span>
+            </div>
+            <div class="form-actions span-2">
+              <button type="button" class="btn btn--secondary">Annuler</button>
+              <span class="spacer"></span>
+              <button type="submit" class="btn btn--primary">Enregistrer la plante</button>
+            </div>
+
+          </form>
+        </section>
+
+      </main>
+
+      <footer class="d-footer">
+        <p>&copy; 2026 FloraDesk</p>
+      </footer>
+
+    </div>
+  </div>
 
 </body>
+
 </html>

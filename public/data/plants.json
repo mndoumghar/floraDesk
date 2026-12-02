@@ -1,0 +1,83 @@
+
+[
+  {
+    "id": "1",
+    "nom": "Menthe verte",
+    "nomScientifique": "Mentha spicata",
+    "categorie": "aromatique",
+    "exposition": "mi-ombre",
+    "quantite": 8,
+    "prix": 15,
+    "image": ""
+  },
+  {
+    "id": "2",
+    "nom": "Aloe vera",
+    "nomScientifique": "Aloe barbadensis",
+    "categorie": "succulente",
+    "exposition": "soleil-indirect",
+    "quantite": 4,
+    "prix": 35,
+    "image": ""
+  },
+  {
+    "id": "3",
+    "nom": "Monstera deliciosa",
+    "nomScientifique": "Monstera deliciosa",
+    "categorie": "interieur",
+    "exposition": "lumiere-indirecte",
+    "quantite": 6,
+    "prix": 120,
+    "image": ""
+  },
+  {
+    "id": "4",
+    "nom": "Lavande",
+    "nomScientifique": "Lavandula angustifolia",
+    "categorie": "aromatique",
+    "exposition": "soleil",
+    "quantite": 12,
+    "prix": 25,
+    "image": ""
+  },
+  {
+    "id": "5",
+    "nom": "Figuier",
+    "nomScientifique": "Ficus carica",
+    "categorie": "arbre-fruitier",
+    "exposition": "soleil",
+    "quantite": 3,
+    "prix": 80,
+    "image": ""
+  },
+  {
+    "id": "6",
+    "nom": "Cactus boule",
+    "nomScientifique": "Echinocactus grusonii",
+    "categorie": "succulente",
+    "exposition": "soleil",
+    "quantite": 18,
+    "prix": 20,
+    "image": ""
+  },
+  {
+    "id": "7",
+    "nom": "Basilic",
+    "nomScientifique": "Ocimum basilicum",
+    "categorie": "aromatique",
+    "exposition": "soleil",
+    "quantite": 5,
+    "prix": 12,
+    "image": ""
+  },
+  {
+    "id": "8",
+    "nom": "Orchidée",
+    "nomScientifique": "Phalaenopsis",
+    "categorie": "interieur",
+    "exposition": "lumiere-indirecte",
+    "quantite": 7,
+    "prix": 95,
+    "image": ""
+  }
+]
