@@ -55,26 +55,25 @@ export function getVisiblePlants(plants, filters = {}) {
 
     return matchesSearch && matchesCategory;
   });
+const sortFunctions = {
+  "nom-asc": (a, b) =>
+    a.nom.localeCompare(b.nom, "fr"),
 
-  const sortFunctions = {
-    "name-asc": (a, b) =>
-      a.nom.localeCompare(b.nom, "fr"),
+  "nom-desc": (a, b) =>
+    b.nom.localeCompare(a.nom, "fr"),
 
-    "name-desc": (a, b) =>
-      b.nom.localeCompare(a.nom, "fr"),
+  "prix-asc": (a, b) =>
+    Number(a.prix) - Number(b.prix),
 
-    "quantity-asc": (a, b) =>
-      Number(a.quantite) - Number(b.quantite),
+  "prix-desc": (a, b) =>
+    Number(b.prix) - Number(a.prix),
 
-    "quantity-desc": (a, b) =>
-      Number(b.quantite) - Number(a.quantite),
+  "quantite-asc": (a, b) =>
+    Number(a.quantite) - Number(b.quantite),
 
-    "price-asc": (a, b) =>
-      Number(a.prix) - Number(b.prix),
-
-    "price-desc": (a, b) =>
-      Number(b.prix) - Number(a.prix),
-  };
+  "quantite-desc": (a, b) =>
+    Number(b.quantite) - Number(a.quantite),
+};
 
   const compare = sortFunctions[sortBy];
 

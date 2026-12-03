@@ -300,6 +300,7 @@
                 <option value="aromatique">Aromatique</option>
                 <option value="arbre-fruitier">Arbre fruitier</option>
                 <option value="succulente">Succulente</option>
+                <option value="ornementale">Plante ornementale</option>
               </select>
             </div>
 
@@ -310,7 +311,8 @@
                 <option value="nom-desc">Nom Z-A</option>
                 <option value="prix-asc">Prix croissant</option>
                 <option value="prix-desc">Prix décroissant</option>
-                <option value="quantite">Quantité</option>
+                <option value="quantite-asc">Quantité croissante</option>
+                <option value="quantite-desc">Quantité décroissante</option>
               </select>
             </div>
           </div>
@@ -358,6 +360,7 @@
                 <option value="aromatique">Aromatique</option>
                 <option value="arbre-fruitier">Arbre fruitier</option>
                 <option value="succulente">Succulente</option>
+                <option value="ornementale">Plante ornementale</option>
               </select>
               <span class="field-error" id="err-categorie" aria-live="polite" hidden>Veuillez choisir une
                 catégorie.</span>
@@ -398,10 +401,11 @@
               <input class="input" type="url" id="field-image" name="image_url"
                 placeholder="https://exemple.com/image.jpg">
               <span class="field-help">Laissez vide pour utiliser une illustration botanique par défaut.</span>
-              <span class="field-error" id="err-image" aria-live="polite" hidden>Veuillez saisir une URL d'image valide.</span>
+              <span class="field-error" id="err-image" aria-live="polite" hidden>Veuillez saisir une URL d'image
+                valide.</span>
             </div>
             <div class="form-actions span-2">
-              <button type="button" class="btn btn--secondary">Annuler</button>
+              <button type="button" id="cancel-plant-form" class="btn btn--secondary">Annuler</button>
               <span class="spacer"></span>
               <button type="submit" class="btn btn--primary">Enregistrer la plante</button>
             </div>
