@@ -739,10 +739,6 @@ textarea:focus-visible {
   }
 }
 
-.weather-city-field {
-  max-width: 260px;
-  margin-bottom: 16px;
-}
 
 .weather-state {
   padding: 10px 14px;

@@ -122,6 +122,9 @@ export function initWeather() {
     resultsSection.hidden = true;
 
     if (!cityName) {
+        requestId+=1;
+
+        setLoading(false);
       showError("Please enter a city name.");
       cityInput.focus();
       return;
