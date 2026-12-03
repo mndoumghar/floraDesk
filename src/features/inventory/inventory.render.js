@@ -93,12 +93,16 @@ function createPlantVisual(plant, category) {
 
   image.addEventListener("error", () => {
     image.remove();
+    visual.replaceChildren(createPlantIcon());
   }, { once: true });
 
-  visual.replaceChildren(image);
+     visual.replaceChildren(image);
+
+
 
   return visual;
 }
+
 
 function createPlantCard(plant) {
   const category = CATEGORIES[plant.categorie] ?? {
@@ -115,7 +119,21 @@ function createPlantCard(plant) {
     ["Prix unitaire", `${plant.prix} DH`],
   ].map(([label, value]) => createPlantMeta(label, value));
 
-  const bodyChildren = [
+  
+  const overlayTopChildren = [];
+
+  if (plant.quantite <= 5) {
+    overlayTopChildren.push(
+      h("span", {
+        className: "tag tag--critical plant-critical-badge",
+        text: "Stock critique",
+      })
+    );
+  }
+
+  const overlayContent = h("div", {
+    className: "plant-card__overlay-content",
+  }, [
     h("span", {
       className: "plant-category-pill",
       text: category.label,
@@ -124,31 +142,35 @@ function createPlantCard(plant) {
       className: "plant-name",
       text: plant.nom,
     }),
-
     h("p", {
       className: "plant-scientific",
       text: plant.nomScientifique,
     }),
-  ];
+  ]);
 
-  if (plant.quantite <= 5) {
-    bodyChildren.push(
-      h("span", {
-        className: "tag tag--critical plant-critical-badge",
-        text: "Stock critique",
-      })
-    );
-  }
+  const overlay = h("div", {
+    className: "plant-card__overlay",
+  }, [
+    h("div", {
+      className: "plant-card__overlay-top",
+    }, overlayTopChildren),
+    overlayContent,
+  ]);
 
-  bodyChildren.push(
-    h("dl", {
-      className: "plant-meta",
-    }, meta)
-  );
+  const media = h("div", {
+    className: "plant-card__media",
+  }, [
+    createPlantVisual(plant, category),
+    overlay,
+  ]);
 
   const body = h("div", {
     className: "plant-body",
-  }, bodyChildren);
+  }, [
+    h("dl", {
+      className: "plant-meta",
+    }, meta),
+  ]);
 
   const actions = h("div", {
     className: "plant-actions",
@@ -175,11 +197,12 @@ function createPlantCard(plant) {
       plantId: plant.id,
     },
   }, [
-    createPlantVisual(plant, category),
+    media,
     body,
     actions,
   ]);
 }
+
 
 export function renderPlants(container, plants) {
   const cards = plants.map(createPlantCard);
