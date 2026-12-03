@@ -1,7 +1,7 @@
 
 const PLANTS_URL = `${import.meta.env.BASE_URL}data/plants.json`;
 
-const CATEGORY_MAP = {
+export const CATEGORY_MAP = {
   "Aromatique": "aromatique",
   "Plante d'intérieur": "interieur",
   "Arbre fruitier": "arbre-fruitier",
