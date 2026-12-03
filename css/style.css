@@ -1346,3 +1346,13 @@ textarea:focus-visible {
   padding: 0 1.1rem 1.1rem;
   background: #18231d;
 }
+
+.inventory-empty-state {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+}

@@ -93,6 +93,13 @@ export async function initApp() {
     prix_unitaire: document.querySelector("#field-prix"),
     image_url: document.querySelector("#field-image"),
   };
+  const cancelButton = document.querySelector("#cancel-plant-form");
+
+  addPlantLinks.forEach((link) => {
+    link.addEventListener("click", resetPlantForm);
+  });
+
+  cancelButton?.addEventListener("click", resetPlantForm);
 
 
   // ----------------------------------
@@ -120,7 +127,9 @@ export async function initApp() {
       getInventoryFilters()
     );
 
-    renderPlants(inventoryContainer, visiblePlants);
+    renderPlants(inventoryContainer, visiblePlants, {
+      isInventoryEmpty: plants.length === 0,
+    });
   }
 
   function renderDashboard() {
@@ -311,7 +320,6 @@ export async function initApp() {
     );
 
     if (plantIndex === -1) return;
-
     const plant = plants[plantIndex];
 
     if (actionButton.dataset.action === "delete") {

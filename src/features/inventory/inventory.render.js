@@ -2,6 +2,11 @@
 import { h, setChildren } from "vanilla-dom-kit";
 
 const CATEGORIES = {
+  ornementale: {
+  label: "Plante ornementale",
+  className: "cat-ornementale",
+},
+
   aromatique: {
     label: "Aromatique",
     className: "cat-aromatique",
@@ -204,7 +209,33 @@ function createPlantCard(plant) {
 }
 
 
-export function renderPlants(container, plants) {
+
+export function renderPlants(
+  container,
+  plants,
+  { isInventoryEmpty = false } = {}
+) {
+  if (!container) return;
+
+  if (plants.length === 0) {
+    const message = isInventoryEmpty
+      ? "Your inventory is empty. Add your first plant."
+      : "No plants match your search or filters.";
+
+    const emptyState = h("div", {
+      className: "inventory-empty-state",
+      role: "listitem",
+    }, [
+      h("p", {
+        role: "status",
+        text: message,
+      }),
+    ]);
+
+    setChildren(container, [emptyState]);
+    return;
+  }
+
   const cards = plants.map(createPlantCard);
 
   setChildren(container, cards);
