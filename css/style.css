@@ -1354,5 +1354,5 @@ textarea:focus-visible {
   min-height: 180px;
   padding: 2rem;
   text-align: center;
-  color: var(--text-muted);
+  color: var(--t-muted);
 }
