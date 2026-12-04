@@ -20,6 +20,11 @@ import {
   hasNoErrors,
 } from "../features/inventory/plant.validation.js";
 
+import {
+  loadPlantsFromStorage,
+  savePlantsToStorage,
+} from "../features/inventory/plants.storage.js";
+
 
 export async function initApp() {
 
@@ -290,6 +295,7 @@ export async function initApp() {
         `${newPlant.nom} has been added to the inventory.`;
     }
 
+    savePlantsToStorage(plants);
     renderApp();
 
     resetPlantForm();
@@ -330,7 +336,7 @@ export async function initApp() {
       if (!confirmed) return;
 
       plants.splice(plantIndex, 1);
-
+      savePlantsToStorage(plants);
       if (editingPlantId === plantId) {
         resetPlantForm();
       }
@@ -377,8 +383,11 @@ export async function initApp() {
       throw new Error("Inventory container was not found.");
     }
 
-    plants = await getPlants();
+    // plants = await getPlants();
 
+    // renderApp();
+    const storedPlants = loadPlantsFromStorage();
+    plants = storedPlants ?? await getPlants();
     renderApp();
 
     console.info("FloraDesk initialized successfully.");
