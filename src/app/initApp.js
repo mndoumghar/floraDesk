@@ -25,6 +25,8 @@ import {
   savePlantsToStorage,
 } from "../features/inventory/plants.storage.js";
 
+import { debounce } from "../shared/utils/debounce.js";
+
 
 export async function initApp() {
 
@@ -154,6 +156,8 @@ export async function initApp() {
     renderInventory();
   }
 
+  const handleDebouncedSearch = debounce(handleInventoryControls, 400);
+
 
   // ----------------------------------
   // 5. Form management
@@ -220,7 +224,7 @@ export async function initApp() {
 
   plantSearch?.addEventListener(
     "input",
-    handleInventoryControls
+    handleDebouncedSearch
   );
 
   plantCategory?.addEventListener(
