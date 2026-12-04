@@ -580,10 +580,165 @@ textarea:focus-visible {
 }
 
 /* ============ WEATHER CARD ============ */
+
+/* ============ WEATHER SEARCH ============ */
+
 .weather-city-field {
-  max-width: 260px;
+  max-width: none;
   margin-bottom: 16px;
 }
+
+.weather-search-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.weather-search-controls .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.weather-search-controls .btn {
+  flex-shrink: 0;
+}
+
+.weather-results-section {
+  margin: 18px 0;
+}
+
+.weather-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--t-base);
+  margin-bottom: 12px;
+}
+
+.weather-results {
+  display: grid;
+  gap: 8px;
+}
+
+.weather-result {
+  width: 100%;
+  padding: 11px 14px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+  color: var(--t-base);
+  font-size: 13px;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.weather-result:hover {
+  background: var(--primary-soft);
+  border-color: var(--accent);
+}
+
+.weather-empty {
+  color: var(--t-muted);
+  padding: 12px 0;
+}
+
+.weather-data {
+  margin-top: 18px;
+}
+
+.wx-icon {
+  font-size: 28px;
+}
+
+.wx-forecast-section {
+  margin-top: 20px;
+}
+
+.wx-forecast-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.wx-forecast-card {
+  min-width: 0;
+  padding: 12px 8px;
+  text-align: center;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.wx-forecast-date {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--t-base);
+  text-transform: capitalize;
+}
+
+.wx-forecast-icon {
+  display: block;
+  margin: 8px 0;
+  font-size: 25px;
+}
+
+.wx-forecast-condition {
+  min-height: 36px;
+  font-size: 11px;
+  color: var(--t-muted);
+}
+
+.wx-forecast-temperatures {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.wx-forecast-max {
+  font-weight: 700;
+  color: var(--t-base);
+}
+
+.wx-forecast-min {
+  color: var(--t-muted);
+}
+
+.wx-forecast-rain {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--info);
+}
+
+.weather-attribution {
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--t-light);
+}
+
+.weather-attribution a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ============ WEATHER RESPONSIVE ============ */
+
+@media (max-width: 767px) {
+  .weather-search-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .weather-search-controls .btn {
+    justify-content: center;
+  }
+
+  .wx-forecast-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 
 .weather-state {
   padding: 10px 14px;
@@ -730,6 +885,12 @@ textarea:focus-visible {
   flex-direction: column;
   gap: 10px;
   margin-top: 14px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 6px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
 }
 
 .critical-row {
@@ -914,19 +1075,11 @@ textarea:focus-visible {
 /* ============ PLANT INVENTORY GRID ============ */
 .plant-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+  align-items: stretch;
 }
 
-.plant-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  background: var(--bg-card);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: box-shadow 180ms ease, transform 180ms ease;
-}
 
 .plant-card:hover {
   box-shadow: var(--shadow-lg);
@@ -959,13 +1112,7 @@ textarea:focus-visible {
 .plant-visual.cat-interieur  { background: linear-gradient(135deg, #EDF1E6, #D7E5CF); }
 .plant-visual.cat-arbre      { background: linear-gradient(135deg, #E6EEE3, #CEDFC9); }
 
-.plant-body {
-  padding: 16px 16px 4px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-}
+
 
 .plant-category-pill {
   align-self: flex-start;
@@ -1205,10 +1352,6 @@ textarea:focus-visible {
     justify-content: center;
   }
 
-  .plant-grid {
-    grid-template-columns: 1fr;
-  }
-
   .plant-actions {
     flex-direction: column;
   }
@@ -1239,11 +1382,6 @@ textarea:focus-visible {
     align-items: flex-start;
   }
 
-  .critical-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
   .card {
     padding: 18px;
   }
@@ -1255,19 +1393,19 @@ textarea:focus-visible {
   }
 }
 
-
 .plant-card {
+  min-width: 0;
   overflow: hidden;
-  border-radius: 18px;
-  background: #18231d;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .plant-card__media {
   position: relative;
-  height: 240px;
+  height: 180px;
   overflow: hidden;
   background: #26382e;
 }
@@ -1337,16 +1475,10 @@ textarea:focus-visible {
 }
 
 .plant-body {
-  padding: 1rem 1.1rem;
-  color: #eef3ed;
-  background: #18231d;
+  padding: 16px;
+  color: var(--t-base);
+  background: var(--bg-card);
 }
-
-.plant-actions {
-  padding: 0 1.1rem 1.1rem;
-  background: #18231d;
-}
-
 .inventory-empty-state {
   grid-column: 1 / -1;
   display: grid;
@@ -1355,4 +1487,100 @@ textarea:focus-visible {
   padding: 2rem;
   text-align: center;
   color: var(--t-muted);
+}
+
+
+.plant-card__media {
+  height: 180px;
+}
+
+.plant-card__overlay {
+  padding: 14px;
+}
+
+.plant-card__overlay .plant-name {
+  margin-top: 8px;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.plant-body {
+  padding: 14px 16px 8px;
+}
+
+.plant-meta {
+  gap: 6px;
+}
+
+.plant-meta dd {
+  overflow-wrap: anywhere;
+}
+
+.plant-actions {
+  gap: 10px;
+  padding: 10px 16px 16px;
+}
+
+@media (max-width: 1023px) {
+  .plant-grid {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, 220px), 1fr)
+    );
+    gap: 16px;
+  }
+
+  .plant-card__media {
+    height: 160px;
+  }
+}
+
+@media (max-width: 767px) {
+  .plant-grid {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 240px), 1fr)
+    );
+    max-width: 680px;
+    margin-inline: auto;
+    gap: 14px;
+  }
+
+  .plant-card {
+    width: 100%;
+    max-width: 320px;
+    min-width: 0;
+    justify-self: center;
+  }
+
+  .plant-card__media {
+    position: relative;
+    height: 140px;
+    overflow: hidden;
+  }
+
+  .plant-card__media .plant-visual {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .plant-card__media .plant-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+
+  .plant-card__overlay {
+    padding: 12px;
+  }
+
+  .plant-card__overlay .plant-name {
+    margin-top: 6px;
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
 }

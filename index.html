@@ -166,78 +166,85 @@
         </section>
 
         <div class="dash-grid">
-
           <!-- ============ WEATHER WIDGET ============ -->
           <section class="card weather-card" id="meteo" aria-labelledby="meteo-heading">
+
             <div class="card-head">
               <div class="card-title-wrap">
                 <span class="eyebrow">Conditions actuelles</span>
                 <h2 class="card-title" id="meteo-heading">Météo</h2>
+                <p class="card-desc">
+                  Consultez la météo et les prévisions pour votre ville.
+                </p>
               </div>
             </div>
 
-            <div class="field weather-city-field">
-              <label class="field-label" for="weather-city">Ville</label>
-              <select class="select" id="weather-city" name="weather-city">
-                <option value="agadir" selected>Agadir</option>
-                <option value="rabat">Rabat</option>
-                <option value="safi">Safi</option>
-                <option value="nador">Nador</option>
-                <option value="berkane">Berkane</option>
-              </select>
-            </div>
+            <!-- City search -->
+            <form id="weather-search-form" class="weather-search-form" role="search" autocomplete="off">
+              <div class="field weather-city-field">
+                <label class="field-label" for="weather-city">
+                  Rechercher une ville
+                </label>
 
-            <!-- Future loading / error states: present in markup, hidden by default, not yet wired to behavior -->
-            <p class="weather-state weather-loading" aria-live="polite" hidden>Chargement des données météo…</p>
-            <p class="weather-state weather-error" role="alert" hidden>Impossible de récupérer les données météo.
-              Veuillez réessayer.</p>
-            <p class="weather-state weather-city-not-found" role="alert" hidden>Ville introuvable. Veuillez sélectionner
-              une autre ville.</p>
+                <div class="weather-search-controls">
+                  <input class="input" type="search" id="weather-city" name="city"
+                    placeholder="Ex. Nador, Rabat, Agadir..." autocomplete="off" aria-describedby="weather-search-help">
 
-            <div class="wx-hero">
-              <div class="wx-temp-block">
-                <div class="wx-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="4.5" />
-                    <path
-                      d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" />
-                  </svg>
+                  <button type="submit" class="btn btn--primary">
+                    Rechercher
+                  </button>
                 </div>
-                <div>
-                  <div class="wx-temp">24<sup>°C</sup></div>
-                  <div class="wx-condition" id="weather-condition">Ensoleillé, ciel dégagé</div>
-                </div>
+
+                <span class="field-help" id="weather-search-help">
+                  Recherchez une ville pour consulter ses conditions météorologiques.
+                </span>
               </div>
-              <p class="wx-city-label">Ville sélectionnée : <strong>Agadir</strong></p>
+            </form>
+
+            <!-- Loading and error states -->
+            <p class="weather-state weather-loading" id="weather-loading" role="status" aria-live="polite" hidden>
+              Chargement des données météo...
+            </p>
+
+            <p class="weather-state weather-error" id="weather-error" role="alert" hidden></p>
+
+            <!-- City search results -->
+            <section class="weather-results-section" id="weather-results-section" aria-label="Résultats de recherche"
+              hidden>
+              <h3 class="weather-section-title">Choisir une ville</h3>
+
+              <div class="weather-results" id="weather-results" aria-live="polite"></div>
+            </section>
+
+            <!-- Selected city weather -->
+            <div class="weather-data" id="weather-data" hidden>
+
+              <div class="weather-current" id="weather-current" aria-live="polite"></div>
+
+              <!-- Seven-day forecast -->
+              <section class="wx-forecast-section" aria-labelledby="weather-forecast-heading">
+                <h3 class="weather-section-title" id="weather-forecast-heading">
+                  Prévisions sur 7 jours
+                </h3>
+
+                <div class="wx-forecast-list" id="weather-forecast"></div>
+              </section>
+
+              <!-- Irrigation recommendation -->
+              <div class="wx-recommendation" id="weather-recommendation" role="note" aria-label="Conseil d'arrosage">
+              </div>
+
             </div>
 
-            <dl class="wx-stats" aria-label="Détails météo pour Agadir">
-              <div>
-                <dt class="wx-stat-label">Vent</dt>
-                <dd class="wx-stat-value">18<span class="unit">km/h</span></dd>
-              </div>
-              <div>
-                <dt class="wx-stat-label">Précipitations</dt>
-                <dd class="wx-stat-value">0,0<span class="unit">mm</span></dd>
-              </div>
-              <div>
-                <dt class="wx-stat-label">Condition</dt>
-                <dd class="wx-stat-value wx-stat-value--text">Ensoleillé</dd>
-              </div>
-            </dl>
+            <p class="weather-attribution">
+              Données météorologiques fournies par
+              <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+                Open-Meteo
+              </a>.
+            </p>
 
-            <div class="wx-recommendation" role="note" aria-label="Recommandation d'arrosage">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />
-              </svg>
-              <p><strong>Recommandation d'arrosage :</strong> Pas de précipitations actuellement. Vérifier l'humidité du
-                sol avant l'arrosage.</p>
-            </div>
-
-            <p class="demo-note">Données de démonstration statiques — ne reflètent pas la météo réelle.</p>
           </section>
+
 
           <!-- ============ CRITICAL STOCK ============ -->
           <section class="card critical-card" id="stock-critique" aria-labelledby="critical-heading">
