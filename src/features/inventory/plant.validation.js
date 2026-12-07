@@ -1,89 +1,80 @@
 
-export function isRequired(value) {
-    if (!value) return false;
-    console.log(value);
+function toText(value) {
+  return String(value ?? "");
+}
 
-    return value.trim().length > 0;
+export function isRequired(value) {
+  return toText(value).trim().length > 0;
 }
 
 export function isValidQuantity(value) {
-    if (value.trim() === "") return false;
+  const input = toText(value).trim();
 
-    const quantity = Number(value);
+  if (input === "") return false;
 
-    return Number.isInteger(quantity) && quantity >= 0;
+  const quantity = Number(input);
+
+  return Number.isSafeInteger(quantity) && quantity >= 0;
 }
 
 export function isValidPrice(value) {
-    if (value.trim() === "") return false;
+  const input = toText(value).trim();
 
-    const price = Number(value);
+  if (input === "") return false;
 
-    return Number.isFinite(price) && price > 0;
+  const price = Number(input);
+
+  return Number.isFinite(price) && price > 0;
 }
 
 export function isValidImageUrl(value) {
-    if (value.trim() === "") return true;
+  const input = toText(value).trim();
 
-    try {
-        const url = new URL(value);
+  if (input === "") return true;
 
-        return url.protocol === "http:" || url.protocol === "https:";
-    } catch {
-        return false;
-    }
+  try {
+    const url = new URL(input);
+
+    return ["http:", "https:"].includes(url.protocol);
+  } catch {
+    return false;
+  }
 }
 
-export function validatePlantForm(data) {
-    return {
-        nom: isRequired(data.nom)
-            ? ""
-            : "Veuillez saisir le nom de la plante.",
+export function validatePlantForm(data = {}) {
+  return {
+    nom: isRequired(data.nom)
+      ? ""
+      : "Veuillez saisir le nom de la plante.",
 
-        nom_scientifique: isRequired(data.nom_scientifique)
-            ? ""
-            : "Veuillez saisir le nom scientifique.",
+    nom_scientifique: isRequired(data.nom_scientifique)
+      ? ""
+      : "Veuillez saisir le nom scientifique.",
 
-        categorie: isRequired(data.categorie)
-            ? ""
-            : "Veuillez choisir une catégorie.",
+    categorie: isRequired(data.categorie)
+      ? ""
+      : "Veuillez choisir une catégorie.",
 
-        exposition: isRequired(data.exposition)
-            ? ""
-            : "Veuillez choisir une exposition.",
+    exposition: isRequired(data.exposition)
+      ? ""
+      : "Veuillez choisir une exposition.",
 
-        quantite: isValidQuantity(data.quantite)
-            ? ""
-            : "Veuillez saisir une quantité valide.",
+    quantite: isValidQuantity(data.quantite)
+      ? ""
+      : "Veuillez saisir une quantité valide.",
 
-        prix_unitaire: isValidPrice(data.prix_unitaire)
-            ? ""
-            : "Veuillez saisir un prix valide.",
+    prix_unitaire: isValidPrice(data.prix_unitaire)
+      ? ""
+      : "Veuillez saisir un prix valide.",
 
-        image_url: isValidImageUrl(data.image_url)
-            ? ""
-            : "Veuillez saisir une URL d'image valide.",
-    };
+    image_url: isValidImageUrl(data.image_url)
+      ? ""
+      : "Veuillez saisir une URL d'image valide.",
+  };
 }
 
 export function hasNoErrors(errors) {
-    return Object.values(errors).every(
-        (error) => error === ""
-    );
+  return Object.values(errors).every(
+    (error) => error === ""
+  );
 }
-
-const data = {
-    nom: "Menthe verte",
-    nom_scientifique: "Mentha spicata",
-    categorie: "aromatique",
-    exposition: "mi-ombre",
-    quantite: "8",
-    prix_unitaire: "ccc",
-    image_url: "",
-};
-
-
-// just testinn ...
-const errors = validatePlantForm(data);
-console.log(errors);
-console.log(hasNoErrors(errors)); 

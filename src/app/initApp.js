@@ -27,9 +27,7 @@ import {
 
 import { debounce } from "../shared/utils/debounce.js";
 
-
 export async function initApp() {
-
   // ----------------------------------
   // 1. Application state
   // ----------------------------------
@@ -37,9 +35,8 @@ export async function initApp() {
   let plants = [];
   let editingPlantId = null;
 
-
   // ----------------------------------
-  // 2. DOM elements
+  // 2. Accessibility announcer
   // ----------------------------------
 
   const announcer = h("p", {
@@ -50,6 +47,10 @@ export async function initApp() {
   });
 
   document.body.append(announcer);
+
+  // ----------------------------------
+  // 3. DOM elements
+  // ----------------------------------
 
   const inventoryContainer = document.querySelector(".plant-grid");
 
@@ -62,6 +63,8 @@ export async function initApp() {
   const addPlantLinks = document.querySelectorAll(
     'a[href="#plant-form"]'
   );
+
+  const cancelButton = document.querySelector("#cancel-plant-form");
 
   // Inventory controls
   const plantSearch = document.querySelector("#plant-search");
@@ -91,6 +94,7 @@ export async function initApp() {
     image_url: document.querySelector("#err-image"),
   };
 
+  // Form fields
   const fieldElements = {
     nom: document.querySelector("#field-nom"),
     nom_scientifique: document.querySelector("#field-nom-scientifique"),
@@ -100,30 +104,21 @@ export async function initApp() {
     prix_unitaire: document.querySelector("#field-prix"),
     image_url: document.querySelector("#field-image"),
   };
-  const cancelButton = document.querySelector("#cancel-plant-form");
-
-  addPlantLinks.forEach((link) => {
-    link.addEventListener("click", resetPlantForm);
-  });
-
-  cancelButton?.addEventListener("click", resetPlantForm);
-
 
   // ----------------------------------
-  // 3. Inventory selectors
+  // 4. Inventory selectors
   // ----------------------------------
 
   function getInventoryFilters() {
     return {
       searchTerm: plantSearch?.value ?? "",
       category: plantCategory?.value ?? "toutes",
-      sortBy: plantSort?.value ?? "none",
+      sortBy: plantSort?.value ?? "nom-asc",
     };
   }
 
-
   // ----------------------------------
-  // 4. Rendering
+  // 5. Rendering
   // ----------------------------------
 
   function renderInventory() {
@@ -152,15 +147,31 @@ export async function initApp() {
     renderInventory();
   }
 
-  function handleInventoryControls() {
-    renderInventory();
+  // ----------------------------------
+  // 6. Persistence
+  // ----------------------------------
+
+  function persistPlants(nextPlants, successMessage) {
+    const saved = savePlantsToStorage(nextPlants);
+
+    if (!saved) {
+      announcer.textContent =
+        "Échec de sauvegarde. Vos modifications n'ont pas été enregistrées.";
+
+      return false;
+    }
+
+    plants = nextPlants;
+
+    renderApp();
+
+    announcer.textContent = successMessage;
+
+    return true;
   }
 
-  const handleDebouncedSearch = debounce(handleInventoryControls, 400);
-
-
   // ----------------------------------
-  // 5. Form management
+  // 7. Form management
   // ----------------------------------
 
   function renderFormErrors(errors) {
@@ -217,10 +228,18 @@ export async function initApp() {
     }
   }
 
+  // ----------------------------------
+  // 8. Inventory controls
+  // ----------------------------------
 
-  // ----------------------------------
-  // 6. Inventory event listeners
-  // ----------------------------------
+  function handleInventoryControls() {
+    renderInventory();
+  }
+
+  const handleDebouncedSearch = debounce(
+    handleInventoryControls,
+    400
+  );
 
   plantSearch?.addEventListener(
     "input",
@@ -237,9 +256,21 @@ export async function initApp() {
     handleInventoryControls
   );
 
+  // ----------------------------------
+  // 9. Add plant navigation
+  // ----------------------------------
+
+  addPlantLinks.forEach((link) => {
+    link.addEventListener("click", resetPlantForm);
+  });
+
+  cancelButton?.addEventListener(
+    "click",
+    resetPlantForm
+  );
 
   // ----------------------------------
-  // 7. Create and update plants
+  // 10. Create and update plants
   // ----------------------------------
 
   plantForm?.addEventListener("submit", (event) => {
@@ -247,14 +278,26 @@ export async function initApp() {
 
     const formData = new FormData(plantForm);
 
-    const plantData = Object.fromEntries(formData.entries());
+    const plantData = Object.fromEntries(
+      formData.entries()
+    );
 
     const errors = validatePlantForm(plantData);
 
     renderFormErrors(errors);
 
-    if (!hasNoErrors(errors)) return;
+    // Stop submission if validation fails.
+    if (!hasNoErrors(errors)) {
+      const firstInvalidField = Object.keys(errors).find(
+        (fieldName) => errors[fieldName] !== ""
+      );
 
+      fieldElements[firstInvalidField]?.focus();
+
+      return;
+    }
+
+    // Normalize form values.
     const plantValues = {
       nom: plantData.nom.trim(),
       nomScientifique: plantData.nom_scientifique.trim(),
@@ -262,54 +305,62 @@ export async function initApp() {
       exposition: plantData.exposition,
       quantite: Number(plantData.quantite),
       prix: Number(plantData.prix_unitaire),
-      image: plantData.image_url.trim(),
+      image: String(plantData.image_url ?? "").trim(),
     };
 
+    let nextPlants;
     let successMessage;
 
+    // Update existing plant.
     if (editingPlantId !== null) {
-      const plantIndex = plants.findIndex(
+      const plantExists = plants.some(
         (plant) => plant.id === editingPlantId
       );
 
-      if (plantIndex === -1) {
+      if (!plantExists) {
         announcer.textContent =
-          "The selected plant could not be found.";
+          "La plante sélectionnée est introuvable.";
 
         resetPlantForm();
+
         return;
       }
 
-      plants[plantIndex] = {
-        ...plants[plantIndex],
-        ...plantValues,
-      };
+      nextPlants = plants.map((plant) =>
+        plant.id === editingPlantId
+          ? {
+              ...plant,
+              ...plantValues,
+            }
+          : plant
+      );
 
-      successMessage = `${plantValues.nom} has been updated.`;
+      successMessage =
+        `${plantValues.nom} a été modifiée.`;
 
     } else {
+      // Create new plant.
       const newPlant = {
         id: crypto.randomUUID(),
         ...plantValues,
       };
 
-      plants.push(newPlant);
+      nextPlants = [...plants, newPlant];
 
       successMessage =
-        `${newPlant.nom} has been added to the inventory.`;
+        `${newPlant.nom} a été ajoutée à l'inventaire.`;
     }
 
-    savePlantsToStorage(plants);
-    renderApp();
+    // Save before changing application state.
+    if (!persistPlants(nextPlants, successMessage)) {
+      return;
+    }
 
     resetPlantForm();
-
-    announcer.textContent = successMessage;
   });
 
-
   // ----------------------------------
-  // 8. Edit and delete plants
+  // 11. Edit and delete plants
   // ----------------------------------
 
   inventoryContainer?.addEventListener("click", (event) => {
@@ -325,34 +376,39 @@ export async function initApp() {
 
     const plantId = plantCard.dataset.plantId;
 
-    const plantIndex = plants.findIndex(
-      (plant) => plant.id === plantId
+    const plant = plants.find(
+      (item) => item.id === plantId
     );
 
-    if (plantIndex === -1) return;
-    const plant = plants[plantIndex];
+    if (!plant) return;
 
+    // Delete plant.
     if (actionButton.dataset.action === "delete") {
       const confirmed = confirm(
-        `Are you sure you want to delete "${plant.nom}"?`
+        `Voulez-vous vraiment supprimer "${plant.nom}" ?`
       );
 
       if (!confirmed) return;
 
-      plants.splice(plantIndex, 1);
-      savePlantsToStorage(plants);
+      const nextPlants = plants.filter(
+        (item) => item.id !== plantId
+      );
+
+      const saved = persistPlants(
+        nextPlants,
+        `${plant.nom} a été supprimée de l'inventaire.`
+      );
+
+      if (!saved) return;
+
       if (editingPlantId === plantId) {
         resetPlantForm();
       }
 
-      renderApp();
-
-      announcer.textContent =
-        `${plant.nom} has been deleted from the inventory.`;
-
       return;
     }
 
+    // Edit plant.
     if (actionButton.dataset.action === "edit") {
       editingPlantId = plant.id;
 
@@ -361,47 +417,40 @@ export async function initApp() {
       populatePlantForm(plant);
 
       if (submitButton) {
-        submitButton.textContent = "Update Plant";
+        submitButton.textContent = "Mettre à jour";
       }
 
       fieldElements.nom.focus();
     }
   });
 
-
   // ----------------------------------
-  // 9. Add plant navigation
-  // ----------------------------------
-
-  addPlantLinks.forEach((link) => {
-    link.addEventListener("click", resetPlantForm);
-  });
-
-
-  // ----------------------------------
-  // 10. Initial data loading
+  // 12. Initial data loading
   // ----------------------------------
 
   try {
     if (!inventoryContainer) {
-      throw new Error("Inventory container was not found.");
+      throw new Error(
+        "Inventory container was not found."
+      );
     }
 
-    // plants = await getPlants();
-
-    // renderApp();
     const storedPlants = loadPlantsFromStorage();
+
     plants = storedPlants ?? await getPlants();
+
     renderApp();
 
     console.info("FloraDesk initialized successfully.");
     console.info(`Loaded ${plants.length} plants.`);
 
   } catch (error) {
-    console.error("FloraDesk initialization failed:", error);
+    console.error(
+      "FloraDesk initialization failed:",
+      error
+    );
 
     announcer.textContent =
-      "Unable to load the plant inventory.";
+      "Impossible de charger l'inventaire des plantes.";
   }
-
 }

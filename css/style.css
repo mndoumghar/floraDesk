@@ -1584,3 +1584,11 @@ textarea:focus-visible {
     line-height: 1.25;
   }
 }
+
+.plant-card,
+.plant-card__media,
+.plant-visual,
+.plant-image {
+  min-width: 0;
+  min-height: 0;
+}
