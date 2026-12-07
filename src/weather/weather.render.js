@@ -13,10 +13,6 @@ import {
   formatForecastDate,
 } from "./weather.format.js";
 
-// ----------------------------------
-// 1. City search results
-// ----------------------------------
-
 export function renderCityResults(container, places, onSelect) {
   if (!container) return;
 
@@ -47,10 +43,6 @@ export function renderCityResults(container, places, onSelect) {
 
   setChildren(container, buttons);
 }
-
-// ----------------------------------
-// 2. Current weather
-// ----------------------------------
 
 export function renderCurrentWeather(container, place, weatherData) {
   if (!container) return;
@@ -124,10 +116,6 @@ export function renderCurrentWeather(container, place, weatherData) {
   setChildren(container, content);
 }
 
-// ----------------------------------
-// 3. Seven-day forecast
-// ----------------------------------
-
 export function renderDailyForecast(container, weatherData) {
   if (!container) return;
 
@@ -183,10 +171,6 @@ export function renderDailyForecast(container, weatherData) {
 
   setChildren(container, forecastCards);
 }
-
-// ----------------------------------
-// 4. Irrigation recommendation
-// ----------------------------------
 
 export function renderIrrigationRecommendation(container, weatherData) {
   if (!container) return;

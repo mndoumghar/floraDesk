@@ -1,23 +1,19 @@
 
 :root {
-  /* surfaces */
   --bg-body: #F5F3EB;
   --bg-card: #FFFFFF;
   --bg-sidebar: #173D32;
   --bg-hover: #F1F0E6;
   --bg-muted: #F5F3EB;
 
-  /* Text */
   --t-base: #24352E;
   --t-muted: #78847B;
   --t-light: #9AA59C;
   --t-inverse: #FFFFFF;
 
-  /* Borders */
   --border: #E5E8DF;
   --border-soft: #EDEFE6;
 
-  /* Brand greens */
   --forest: #173D32;
   --primary: #315C46;
   --primary-dark: #203F30;
@@ -25,7 +21,6 @@
   --accent: #78A878;
   --accent-soft: #EEF4EC;
 
-  /* Semantic */
   --success: #3E8E5A;
   --success-soft: #E9F5EC;
   --warning: #B8862E;
@@ -43,7 +38,6 @@
   --radius-sm: 8px;
 }
 
-/* ============ RESET + BASE ============ */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -111,7 +105,6 @@ body {
   color: #fff;
 }
 
-/* visible, accessible focus state everywhere */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -142,14 +135,12 @@ textarea:focus-visible {
   font-weight: 600;
 }
 
-/* ============ SHELL / LAYOUT ============ */
 .shell {
   display: grid;
   grid-template-columns: 260px 1fr;
   min-height: 100vh;
 }
 
-/* ============ SIDEBAR ============ */
 .sidebar {
   background: var(--bg-sidebar);
   color: var(--t-inverse);
@@ -293,7 +284,6 @@ textarea:focus-visible {
   color: rgba(255, 255, 255, 0.55);
 }
 
-/* ============ MAIN / TOPBAR ============ */
 .main {
   display: flex;
   flex-direction: column;
@@ -393,7 +383,6 @@ textarea:focus-visible {
   gap: 22px;
 }
 
-/* ============ BUTTONS ============ */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -456,7 +445,6 @@ textarea:focus-visible {
   min-height: 34px;
 }
 
-/* ============ CARD ============ */
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -494,7 +482,6 @@ textarea:focus-visible {
   margin-top: 2px;
 }
 
-/* ============ KPI CARDS ============ */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -571,7 +558,6 @@ textarea:focus-visible {
   color: var(--t-light);
 }
 
-/* ============ DASHBOARD SECONDARY GRID (weather + critical) ============ */
 .dash-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -579,9 +565,9 @@ textarea:focus-visible {
   align-items: start;
 }
 
-/* ============ WEATHER CARD ============ */
 
-/* ============ WEATHER SEARCH ============ */
+
+
 
 .weather-city-field {
   max-width: none;
@@ -722,7 +708,7 @@ textarea:focus-visible {
   text-underline-offset: 2px;
 }
 
-/* ============ WEATHER RESPONSIVE ============ */
+
 
 @media (max-width: 767px) {
   .weather-search-controls {
@@ -875,7 +861,7 @@ textarea:focus-visible {
   font-style: italic;
 }
 
-/* ============ CRITICAL STOCK CARD ============ */
+
 .critical-count {
   flex-shrink: 0;
 }
@@ -916,7 +902,6 @@ textarea:focus-visible {
   margin-right: auto;
 }
 
-/* ============ BADGE / TAG ============ */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -947,7 +932,7 @@ textarea:focus-visible {
   color: var(--danger);
 }
 
-/* ============ INVENTORY TOOLBAR ============ */
+
 .inventory-head {
   align-items: center;
 }
@@ -963,7 +948,6 @@ textarea:focus-visible {
   grid-column: span 1;
 }
 
-/* ============ FIELDS / FORM CONTROLS ============ */
 .field {
   display: flex;
   flex-direction: column;
@@ -1050,7 +1034,6 @@ textarea:focus-visible {
   padding-left: 36px;
 }
 
-/* ============ FORM GRID (Add / Edit Plant) ============ */
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1072,7 +1055,6 @@ textarea:focus-visible {
   flex: 1;
 }
 
-/* ============ PLANT INVENTORY GRID ============ */
 .plant-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -1180,7 +1162,6 @@ textarea:focus-visible {
   justify-content: center;
 }
 
-/* ============ FOOTER ============ */
 .d-footer {
   padding: 16px 28px 24px;
   text-align: center;
@@ -1191,12 +1172,6 @@ textarea:focus-visible {
   color: var(--t-light);
 }
 
-/* =========================================================
-   RESPONSIVE
-   Breakpoints: 1440px desktop (default), 768px tablet, 375px mobile
-   ========================================================= */
-
-/* ---- Tablet (max-width: 1023px): narrower sidebar ---- */
 @media (max-width: 1023px) {
   .shell {
     grid-template-columns: 84px 1fr;
@@ -1239,7 +1214,6 @@ textarea:focus-visible {
   }
 }
 
-/* ---- mobile (max-width: 767px): sidebar becomes a top nav bar ---- */
 @media (max-width: 767px) {
   .shell {
     display: flex;

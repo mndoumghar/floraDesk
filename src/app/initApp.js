@@ -28,16 +28,8 @@ import {
 import { debounce } from "../shared/utils/debounce.js";
 
 export async function initApp() {
-  // ----------------------------------
-  // 1. Application state
-  // ----------------------------------
-
   let plants = [];
   let editingPlantId = null;
-
-  // ----------------------------------
-  // 2. Accessibility announcer
-  // ----------------------------------
 
   const announcer = h("p", {
     id: "app-announcer",
@@ -47,10 +39,6 @@ export async function initApp() {
   });
 
   document.body.append(announcer);
-
-  // ----------------------------------
-  // 3. DOM elements
-  // ----------------------------------
 
   const inventoryContainer = document.querySelector(".plant-grid");
 
@@ -66,12 +54,10 @@ export async function initApp() {
 
   const cancelButton = document.querySelector("#cancel-plant-form");
 
-  // Inventory controls
   const plantSearch = document.querySelector("#plant-search");
   const plantCategory = document.querySelector("#plant-category");
   const plantSort = document.querySelector("#plant-sort");
 
-  // Dashboard elements
   const kpiElements = {
     referenceCount: document.querySelector("#kpi-reference-count"),
     totalQuantity: document.querySelector("#kpi-total-quantity"),
@@ -83,7 +69,6 @@ export async function initApp() {
     count: document.querySelector("#critical-count"),
   };
 
-  // Form errors
   const errorElements = {
     nom: document.querySelector("#err-nom"),
     nom_scientifique: document.querySelector("#err-nom-scientifique"),
@@ -94,7 +79,6 @@ export async function initApp() {
     image_url: document.querySelector("#err-image"),
   };
 
-  // Form fields
   const fieldElements = {
     nom: document.querySelector("#field-nom"),
     nom_scientifique: document.querySelector("#field-nom-scientifique"),
@@ -105,10 +89,6 @@ export async function initApp() {
     image_url: document.querySelector("#field-image"),
   };
 
-  // ----------------------------------
-  // 4. Inventory selectors
-  // ----------------------------------
-
   function getInventoryFilters() {
     return {
       searchTerm: plantSearch?.value ?? "",
@@ -116,10 +96,6 @@ export async function initApp() {
       sortBy: plantSort?.value ?? "nom-asc",
     };
   }
-
-  // ----------------------------------
-  // 5. Rendering
-  // ----------------------------------
 
   function renderInventory() {
     if (!inventoryContainer) return;
@@ -147,10 +123,6 @@ export async function initApp() {
     renderInventory();
   }
 
-  // ----------------------------------
-  // 6. Persistence
-  // ----------------------------------
-
   function persistPlants(nextPlants, successMessage) {
     const saved = savePlantsToStorage(nextPlants);
 
@@ -169,10 +141,6 @@ export async function initApp() {
 
     return true;
   }
-
-  // ----------------------------------
-  // 7. Form management
-  // ----------------------------------
 
   function renderFormErrors(errors) {
     Object.entries(errors).forEach(([fieldName, message]) => {
@@ -228,10 +196,6 @@ export async function initApp() {
     }
   }
 
-  // ----------------------------------
-  // 8. Inventory controls
-  // ----------------------------------
-
   function handleInventoryControls() {
     renderInventory();
   }
@@ -256,10 +220,6 @@ export async function initApp() {
     handleInventoryControls
   );
 
-  // ----------------------------------
-  // 9. Add plant navigation
-  // ----------------------------------
-
   addPlantLinks.forEach((link) => {
     link.addEventListener("click", resetPlantForm);
   });
@@ -268,10 +228,6 @@ export async function initApp() {
     "click",
     resetPlantForm
   );
-
-  // ----------------------------------
-  // 10. Create and update plants
-  // ----------------------------------
 
   plantForm?.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -286,7 +242,6 @@ export async function initApp() {
 
     renderFormErrors(errors);
 
-    // Stop submission if validation fails.
     if (!hasNoErrors(errors)) {
       const firstInvalidField = Object.keys(errors).find(
         (fieldName) => errors[fieldName] !== ""
@@ -297,7 +252,6 @@ export async function initApp() {
       return;
     }
 
-    // Normalize form values.
     const plantValues = {
       nom: plantData.nom.trim(),
       nomScientifique: plantData.nom_scientifique.trim(),
@@ -311,7 +265,6 @@ export async function initApp() {
     let nextPlants;
     let successMessage;
 
-    // Update existing plant.
     if (editingPlantId !== null) {
       const plantExists = plants.some(
         (plant) => plant.id === editingPlantId
@@ -339,7 +292,6 @@ export async function initApp() {
         `${plantValues.nom} a été modifiée.`;
 
     } else {
-      // Create new plant.
       const newPlant = {
         id: crypto.randomUUID(),
         ...plantValues,
@@ -351,17 +303,12 @@ export async function initApp() {
         `${newPlant.nom} a été ajoutée à l'inventaire.`;
     }
 
-    // Save before changing application state.
     if (!persistPlants(nextPlants, successMessage)) {
       return;
     }
 
     resetPlantForm();
   });
-
-  // ----------------------------------
-  // 11. Edit and delete plants
-  // ----------------------------------
 
   inventoryContainer?.addEventListener("click", (event) => {
     const actionButton = event.target.closest(
@@ -382,7 +329,6 @@ export async function initApp() {
 
     if (!plant) return;
 
-    // Delete plant.
     if (actionButton.dataset.action === "delete") {
       const confirmed = confirm(
         `Voulez-vous vraiment supprimer "${plant.nom}" ?`
@@ -408,7 +354,6 @@ export async function initApp() {
       return;
     }
 
-    // Edit plant.
     if (actionButton.dataset.action === "edit") {
       editingPlantId = plant.id;
 
@@ -423,10 +368,6 @@ export async function initApp() {
       fieldElements.nom.focus();
     }
   });
-
-  // ----------------------------------
-  // 12. Initial data loading
-  // ----------------------------------
 
   try {
     if (!inventoryContainer) {

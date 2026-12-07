@@ -14,7 +14,6 @@
 
   <div class="shell">
 
-    <!-- ============ SIDEBAR ============ -->
     <aside class="sidebar" aria-label="Navigation principale">
       <div class="brand">
         <span class="brand-logo" aria-hidden="true">
@@ -80,10 +79,8 @@
       </div>
     </aside>
 
-    <!-- ============ MAIN ============ -->
     <div class="main">
 
-      <!-- ============ TOPBAR / HEADER ============ -->
       <header class="topbar">
         <div class="topbar-title">
           <h1>Tableau de bord</h1>
@@ -103,7 +100,6 @@
 
       <main class="content" id="tableau-de-bord">
 
-        <!-- ============ KPI CARDS ============ -->
         <section class="kpi-grid" aria-label="Indicateurs clés de l'inventaire">
 
           <article class="kpi-card c-primary">
@@ -158,7 +154,6 @@
         </section>
 
         <div class="dash-grid">
-          <!-- ============ WEATHER WIDGET ============ -->
           <section class="card weather-card" id="meteo" aria-labelledby="meteo-heading">
 
             <div class="card-head">
@@ -171,7 +166,6 @@
               </div>
             </div>
 
-            <!-- City search -->
             <form id="weather-search-form" class="weather-search-form" role="search" autocomplete="off">
               <div class="field weather-city-field">
                 <label class="field-label" for="weather-city">
@@ -193,14 +187,12 @@
               </div>
             </form>
 
-            <!-- Loading and error states -->
             <p class="weather-state weather-loading" id="weather-loading" role="status" aria-live="polite" hidden>
               Chargement des données météo...
             </p>
 
             <p class="weather-state weather-error" id="weather-error" role="alert" hidden></p>
 
-            <!-- City search results -->
             <section class="weather-results-section" id="weather-results-section" aria-label="Résultats de recherche"
               hidden>
               <h3 class="weather-section-title">Choisir une ville</h3>
@@ -208,12 +200,10 @@
               <div class="weather-results" id="weather-results" aria-live="polite"></div>
             </section>
 
-            <!-- Selected city weather -->
             <div class="weather-data" id="weather-data" hidden>
 
               <div class="weather-current" id="weather-current" aria-live="polite"></div>
 
-              <!-- Seven-day forecast -->
               <section class="wx-forecast-section" aria-labelledby="weather-forecast-heading">
                 <h3 class="weather-section-title" id="weather-forecast-heading">
                   Prévisions sur 7 jours
@@ -222,7 +212,6 @@
                 <div class="wx-forecast-list" id="weather-forecast"></div>
               </section>
 
-              <!-- Irrigation recommendation -->
               <div class="wx-recommendation" id="weather-recommendation" role="note" aria-label="Conseil d'arrosage">
               </div>
 
@@ -238,7 +227,6 @@
           </section>
 
 
-          <!-- ============ CRITICAL STOCK ============ -->
           <section class="card critical-card" id="stock-critique" aria-labelledby="critical-heading">
             <div class="card-head">
               <div class="card-title-wrap">
@@ -258,7 +246,6 @@
 
         </div>
 
-        <!-- ============ INVENTORY ============ -->
         <section class="card inventory-card" id="inventaire" aria-labelledby="inventaire-heading">
           <div class="card-head inventory-head">
             <div class="card-title-wrap">
@@ -316,13 +303,11 @@
             </div>
           </div>
 
-          <!-- ============ PLANT GRID ============ -->
           <div class="plant-grid" role="list">
           </div>
 
         </section>
 
-        <!-- ============ ADD / EDIT PLANT FORM ============ -->
         <section class="card form-card" id="plant-form" aria-labelledby="plant-form-heading">
           <div class="card-head">
             <div class="card-title-wrap">

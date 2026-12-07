@@ -12,6 +12,30 @@ FloraDesk brings the day-to-day essentials of a small plant nursery into one das
 
 The application is a front-end project. Plant records are loaded from a local JSON file on the first visit, while changes made in the interface are saved in the browser with `localStorage`. There is no application server or shared database.
 
+## Screenshots
+
+The dashboard screenshot shows live weather for Rabat alongside the sample inventory statistics.
+
+![FloraDesk dashboard with inventory statistics and weather](docs/screenshots/dashboard.png)
+
+*Dashboard with inventory metrics, critical-stock alerts, and current weather.*
+
+![FloraDesk dashboard showing current weather for Nador](docs/screenshots/weather-nador.png)
+
+*Live weather and seven-day forecast for Nador, Morocco.*
+
+![FloraDesk plant inventory with search, filters, sorting, and plant cards](docs/screenshots/inventory.png)
+
+*Plant inventory with search, category and sort controls, and sample plant cards.*
+
+![FloraDesk plant edit form populated with a sample plant](docs/screenshots/plant-form.png)
+
+*Plant management form populated with an existing plant record for editing.*
+
+![FloraDesk dashboard in a mobile viewport](docs/screenshots/mobile-dashboard.png)
+
+*Responsive dashboard layout at a 390px mobile width.*
+
 ## Features
 
 ### Inventory

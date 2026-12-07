@@ -18,10 +18,6 @@ import {
 } from "./weather.render.js";
 
 export function initWeather() {
-  // ----------------------------------
-  // 1. DOM elements
-  // ----------------------------------
-
   const weatherSection = document.querySelector("#meteo");
   const searchForm = document.querySelector("#weather-search-form");
   const cityInput = document.querySelector("#weather-city");
@@ -60,10 +56,6 @@ export function initWeather() {
     return;
   }
 
-  // ----------------------------------
-  // 2. Request state
-  // ----------------------------------
-
   let requestId = 0;
 
   function setLoading(isLoading) {
@@ -85,10 +77,6 @@ export function initWeather() {
     errorElement.hidden = true;
   }
 
-  // ----------------------------------
-  // 3. Shared asynchronous handler
-  // ----------------------------------
-
   async function runTask(task) {
     const currentRequestId = ++requestId;
 
@@ -108,10 +96,6 @@ export function initWeather() {
       }
     }
   }
-
-  // ----------------------------------
-  // 4. Search for a city
-  // ----------------------------------
 
   async function handleSearch(event) {
     event.preventDefault();
@@ -133,7 +117,6 @@ export function initWeather() {
     await runTask(async (isCurrentRequest) => {
       const places = await searchCities(cityName);
 
-      // Ignore an outdated response.
       if (!isCurrentRequest()) return;
 
       if (places.length === 0) {
@@ -150,10 +133,6 @@ export function initWeather() {
     });
   }
 
-  // ----------------------------------
-  // 5. Select a city and load weather
-  // ----------------------------------
-
   async function handleCitySelection(place) {
     resultsSection.hidden = true;
     weatherDataContainer.hidden = true;
@@ -164,7 +143,6 @@ export function initWeather() {
         place.longitude
       );
 
-      // Ignore an outdated response.
       if (!isCurrentRequest()) return;
 
       renderCurrentWeather(
@@ -186,10 +164,6 @@ export function initWeather() {
       weatherDataContainer.hidden = false;
     });
   }
-
-  // ----------------------------------
-  // 6. Event listeners
-  // ----------------------------------
 
   searchForm.addEventListener("submit", handleSearch);
 
